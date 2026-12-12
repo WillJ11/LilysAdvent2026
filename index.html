@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Games | Play Every Day</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #121212;
+    background: #fff;
+}
+
+header {
+    border-bottom: 1px solid #d5d5d5;
+    padding: 15px 5%;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    margin-left: 8px;
+}
+
+.header-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.header-links button {
+    background: #567b95;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav {
+    border-bottom: 1px solid #ddd;
+    padding: 13px 5%;
+    font-family: Arial, sans-serif;
+}
+
+.nav-inner {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    gap: 28px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+main {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.page-heading {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-family: Arial, sans-serif;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    font-size: 23px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+}
+
+.featured {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 30px;
+    gap: 30px;
+}
+
+.feature-image {
+    background: #e8e8e8;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.crossword {
+    display: grid;
+    grid-template-columns: repeat(7, 34px);
+    grid-template-rows: repeat(7, 34px);
+    border: 2px solid #111;
+}
+
+.square {
+    border: 1px solid #222;
+    background: white;
+}
+
+.square.black {
+    background: #111;
+}
+
+.feature-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    color: #567b95;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.feature-info h2 {
+    font-size: 31px;
+    margin-bottom: 12px;
+}
+
+.feature-info p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.play-button {
+    width: fit-content;
+    padding: 11px 25px;
+    background: #567b95;
+    border: none;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.play-button:hover {
+    background: #3d6079;
+}
+
+.games-section {
+    margin-top: 35px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+}
+
+.game-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px #00000018;
+}
+
+.game-art {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 53px;
+}
+
+.wordle { background: #e5efdf; }
+.connections { background: #e9e1f4; }
+.spelling { background: #f8edc8; }
+.tiles { background: #e1f0e7; }
+.letterbox { background: #f5e0df; }
+.sudoku { background: #f2e6d9; }
+
+.game-content {
+    padding: 17px;
+}
+
+.game-content h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.game-content p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666;
+    min-height: 40px;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #777;
+}
+
+.game-footer button {
+    border: 1px solid #567b95;
+    background: white;
+    color: #567b95;
+    padding: 7px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.game-footer button:hover {
+    background: #567b95;
+    color: white;
+}
+
+footer {
+    margin-top: 60px;
+    border-top: 1px solid #ccc;
+    padding: 30px 5%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: #777;
+    font-size: 12px;
+}
+
+@media(max-width: 750px) {
+    .featured {
+        grid-template-columns: 1fr;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-links {
+        gap: 10px;
+    }
+
+    .nav-inner {
+        overflow-x: auto;
+        gap: 18px;
+        white-space: nowrap;
+    }
+}
+
+@media(max-width: 480px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        font-size: 29px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .header-links {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="topbar">
+        <div class="logo">DAILY<span>Games</span></div>
+        <div class="header-links">
+            <span>Log In</span>
+            <button onclick="alert('Welcome to Daily Games!')">
+                Subscribe
+            </button>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#featured">Today's Games</a>
+        <a href="#crosswords">Crosswords</a>
+        <a href="#word-games">Word Games</a>
+        <a href="#number-games">Number Games</a>
+        <a href="#all-games">All Games</a>
+    </div>
+</nav>
+
+<main>
+
+    <h1 class="page-heading">Games</h1>
+    <p class="subtitle">
+        A new day. A new puzzle. Play something wonderful.
+    </p>
+
+    <section id="featured">
+        <h2 class="section-heading">Today's Featured Game</h2>
+
+        <div class="featured">
+
+            <div class="feature-image">
+                <div class="crossword" id="crossword"></div>
+            </div>
+
+            <div class="feature-info">
+                <span class="tag">Daily Puzzle · December 11</span>
+                <h2>The Daily Crossword</h2>
+                <p>
+                    Challenge yourself with our daily crossword.
+                    Fill in the grid, solve clever clues, and
+                    test your vocabulary one word at a time.
+                </p>
+                <button class="play-button"
+                    onclick="openGame('Daily Crossword')">
+                    Play Crossword
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="games-section" id="all-games">
+        <h2 class="section-heading">More Daily Games</h2>
+
+        <div class="games-grid">
+
+            <div class="game-card" id="crosswords">
+                <div class="game-art wordle">🟩</div>
+                <div class="game-content">
+                    <h3>Word Guess</h3>
+                    <p>Guess the hidden five-letter word in six attempts.</p>
+                    <div class="game-footer">
+                        <span>WORD GAME</span>
+                        <button onclick="openGame('Word Guess')">Play</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" id="word-games">
+                <div class="game-art connections">🟪</div>
+                <div class="game-content">
+                    <h3>Connections</h3>
+                    <p>Find four groups of words that share something in common.</p>
+                    <div class="game-footer">
+                        <span>WORD GAME</span>
+                        <button onclick="openGame('Connections')">Play</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-art spelling">🐝</div>
+                <div class="game-content">
+                    <h3>Spelling Bee</h3>
+                    <p>Make as many words as possible using seven letters.</p>
+                    <div class="game-footer">
+                        <span>WORD GAME</span>
+                        <button onclick="openGame('Spelling Bee')">Play</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-art tiles">🔷</div>
+                <div class="game-content">
+                    <h3>Tiles</h3>
+                    <p>Match colourful patterns and keep your chain going.</p>
+                    <div class="game-footer">
+                        <span>VISUAL GAME</span>
+                        <button onclick="openGame('Tiles')">Play</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-art letterbox">🔠</div>
+                <div class="game-content">
+                    <h3>Letter Boxed</h3>
+                    <p>Connect letters around a square to create words.</p>
+                    <div class="game-footer">
+                        <span>WORD GAME</span>
+                        <button onclick="openGame('Letter Boxed')">Play</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" id="number-games">
+                <div class="game-art sudoku">🔢</div>
+                <div class="game-content">
+                    <h3>Sudoku</h3>
+                    <p>Fill the grid with numbers without repeating them.</p>
+                    <div class="game-footer">
+                        <span>NUMBER GAME</span>
+                        <button onclick="openGame('Sudoku')">Play</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>DAILY GAMES · PLAY SOMETHING EVERY DAY</p>
+    <p style="margin-top:10px">
+        About · Help · Privacy · Contact
+    </p>
+</footer>
+
+<script>
+
+// Generate decorative crossword artwork
+const grid = document.getElementById("crossword");
+
+const blackSquares = [
+    2, 5, 7, 11, 13, 17, 19,
+    21, 25, 27, 29, 33, 35, 39,
+    41, 45, 47
+];
+
+for (let i = 0; i < 49; i++) {
+    const square = document.createElement("div");
+    square.className = "square";
+
+    if (blackSquares.includes(i)) {
+        square.classList.add("black");
+    }
+
+    grid.appendChild(square);
+}
+
+// Game button interaction
+function openGame(name) {
+    alert("You selected: " + name +
+          "\n\nYour puzzle will be available here!");
+}
+
+</script>
+
+</body>
+</html>
