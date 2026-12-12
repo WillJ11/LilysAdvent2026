@@ -3,637 +3,1277 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>LILY'S Advent Daily Games</title>
+
 <style>
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+/* =====================================
+   GENERAL STYLING
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  color: #121212;
-  background: white;
-  font-family: Georgia, "Times New Roman", serif;
+    margin: 0;
+    color: #121212;
+    background: white;
+    font-family: Georgia, "Times New Roman", serif;
 }
 
-/* HEADER */
+/* =====================================
+   HEADER
+===================================== */
+
 header {
-  border-bottom: 1px solid #ddd;
-  padding: 16px 5%;
+    border-bottom: 1px solid #ddd;
+    padding: 16px 5%;
 }
-.topbar { max-width: 1250px; margin: auto; }
+
+.topbar {
+    max-width: 1250px;
+    margin: auto;
+}
+
 .logo {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
 }
+
 .brand-main {
-  font-size: 29px;
-  font-weight: bold;
-  letter-spacing: -1.5px;
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: -1.5px;
 }
+
 .brand-sub {
-  font: 20px Arial, sans-serif;
-  letter-spacing: -0.5px;
+    font: 20px Arial, sans-serif;
+    letter-spacing: -0.5px;
 }
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
 nav {
-  border-bottom: 1px solid #ddd;
-  padding: 13px 5%;
-  font: 700 13px Arial, sans-serif;
+    border-bottom: 1px solid #ddd;
+    padding: 13px 5%;
+    font: 700 13px Arial, sans-serif;
 }
+
 .nav-inner {
-  max-width: 1250px;
-  margin: auto;
-  display: flex;
-  gap: 28px;
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    gap: 28px;
 }
-nav a { color: #333; text-decoration: none; }
 
-/* FEATURED AREA */
+nav a {
+    color: #333;
+    text-decoration: none;
+}
+
+/* =====================================
+   FEATURED GAME AREA
+===================================== */
+
 .hero-area {
-  background: #67b359;
-  padding: 35px 25px;
+    background: #67b359;
+    padding: 35px 25px;
 }
-.hero-inner, .calendar-inner {
-  max-width: 1100px;
-  margin: auto;
+
+.hero-inner,
+.calendar-inner {
+    max-width: 1100px;
+    margin: auto;
 }
+
 .section-heading {
-  font-size: 23px;
-  border-bottom: 1px solid #355b30;
-  padding-bottom: 12px;
-  margin: 0 0 20px;
+    font-size: 23px;
+    border-bottom: 1px solid #355b30;
+    padding-bottom: 12px;
+    margin: 0 0 20px;
 }
+
 .featured {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 30px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 30px;
 }
+
 .feature-image {
-  min-height: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
 .featured-question {
-  font: 700 190px Georgia, serif;
-  color: #173e19;
-  line-height: 1;
+    font: 700 190px Georgia, serif;
+    color: #173e19;
+    line-height: 1;
 }
-.featured-icon {
-  width: 245px;
-  height: 245px;
-  object-fit: contain;
-}
+
 .feature-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
+
 .tag {
-  font: 700 11px Arial, sans-serif;
-  color: #244d22;
-  margin-bottom: 12px;
+    font: 700 11px Arial, sans-serif;
+    color: #244d22;
+    margin-bottom: 12px;
 }
+
 .feature-info h2 {
-  font-size: 31px;
-  margin: 0 0 12px;
+    font-size: 31px;
+    margin: 0 0 12px;
 }
+
 .feature-info p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #243d20;
-  margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #243d20;
+    margin: 0 0 20px;
 }
+
 .play-button {
-  align-self: flex-start;
-  padding: 11px 25px;
-  background: white;
-  color: #315b2c;
-  border: 1px solid #315b2c;
-  border-radius: 4px;
-  font: 700 13px Arial, sans-serif;
-  text-decoration: none;
+    align-self: flex-start;
+    padding: 11px 25px;
+    background: white;
+    color: #315b2c;
+    border: 1px solid #315b2c;
+    border-radius: 4px;
+    font: 700 13px Arial, sans-serif;
+    text-decoration: none;
 }
-.play-button:hover { background: #eaf3e7; }
 
-/* CALENDAR */
+.play-button:hover {
+    background: #eaf3e7;
+}
+
+/* =====================================
+   ADVENT CALENDAR
+===================================== */
+
 .calendar-area {
-  background: white;
-  padding: 35px 25px;
+    background: white;
+    padding: 35px 25px;
 }
-.calendar-heading { border-color: #ccc; }
-.calendar-intro {
-  font: 14px/1.6 Arial, sans-serif;
-  color: #666;
-  margin: -5px 0 22px;
-}
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-.game-card {
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  background: white;
-  transition: transform .2s, box-shadow .2s;
-}
-.game-card.unlocked:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 5px 14px #0002;
-}
-.game-card.locked { cursor: not-allowed; }
 
-/* RED AND GREEN DOORS */
-.game-art {
-  height: 145px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
+.calendar-heading {
+    border-color: #ccc;
 }
-.green.unlocked .game-art { background: #67b359; }
-.red.unlocked .game-art { background: #d65c59; }
-.green.locked .game-art { background: #b9d6b3; }
-.red.locked .game-art { background: #e6b8b7; }
+
+.calendar-intro {
+    font: 14px/1.6 Arial, sans-serif;
+    color: #666;
+    margin: -5px 0 22px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    background: white;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.game-card.unlocked:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 14px #0002;
+}
+
+.game-card.locked {
+    cursor: not-allowed;
+}
+
+/* =====================================
+   RED AND GREEN DOORS
+===================================== */
+
+.game-art {
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.green.unlocked .game-art {
+    background: #67b359;
+}
+
+.red.unlocked .game-art {
+    background: #d65c59;
+}
+
+.green.locked .game-art {
+    background: #b9d6b3;
+}
+
+.red.locked .game-art {
+    background: #e6b8b7;
+}
 
 .day-number {
-  font-size: 49px;
-  font-weight: bold;
-  line-height: 1;
-  color: #171717;
+    font-size: 49px;
+    font-weight: bold;
+    line-height: 1;
+    color: #171717;
 }
+
 .day-label {
-  font: 700 10px Arial, sans-serif;
-  letter-spacing: 2px;
-  margin-top: 10px;
-  color: #242424;
+    font: 700 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    color: #242424;
 }
+
 .lock-icon {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  font-size: 19px;
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 19px;
 }
 
-/* GAME DETAILS */
+/* =====================================
+   GAME INFORMATION
+===================================== */
+
 .game-content {
-  padding: 15px;
-  display: flex;
-  gap: 11px;
-  align-items: flex-start;
+    padding: 15px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
 }
-.game-details { min-width: 0; flex: 1; }
+
+.game-details {
+    min-width: 0;
+    flex: 1;
+}
+
 .game-details h3 {
-  font-size: 18px;
-  margin: 0 0 7px;
+    font-size: 18px;
+    margin: 0 0 7px;
 }
+
 .game-details p {
-  font: 12px/1.5 Arial, sans-serif;
-  color: #777;
-  min-height: 37px;
-  margin: 0;
+    font: 12px/1.5 Arial, sans-serif;
+    color: #777;
+    min-height: 37px;
+    margin: 0;
 }
+
 .game-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 5px;
-  margin-top: 12px;
-  font: 11px Arial, sans-serif;
-  color: #777;
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 12px;
+    font: 11px Arial, sans-serif;
+    color: #777;
 }
-.status { font-weight: bold; color: #999; }
-.unlocked .status { color: #356a41; }
 
-/* TWO-TONE ICONS
-   The image's white pixels blend into the colour.
-   The bottom half is darker than the top half.
+.status {
+    font-weight: bold;
+    color: #999;
+}
+
+.unlocked .status {
+    color: #356a41;
+}
+
+/* =====================================
+   TWO-TONE ICON BACKGROUNDS
+===================================== */
+
+/*
+   The original icon artwork stays unchanged.
+
+   White image pixels are removed using
+   JavaScript so that the background colours
+   underneath become visible.
 */
+
 .game-icon-wrap {
-  width: 45px;
-  height: 45px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 5px;
-  isolation: isolate;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: 5px;
 }
+
 .game-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
 }
 
-/* GREEN ICONS */
+/* GREEN ICONS - UNLOCKED */
+
 .green.unlocked .game-icon-wrap {
-  background: linear-gradient(
-    to bottom, #67b359 50%, #397b30 50%
-  );
+    background: linear-gradient(
+        to bottom,
+        #67b359 50%,
+        #397b30 50%
+    );
 }
+
+/* GREEN ICONS - LOCKED */
+
 .green.locked .game-icon-wrap {
-  background: linear-gradient(
-    to bottom, #b9d6b3 50%, #7caa75 50%
-  );
+    background: linear-gradient(
+        to bottom,
+        #b9d6b3 50%,
+        #7caa75 50%
+    );
 }
 
-/* RED ICONS */
+/* RED ICONS - UNLOCKED */
+
 .red.unlocked .game-icon-wrap {
-  background: linear-gradient(
-    to bottom, #d65c59 50%, #a33735 50%
-  );
+    background: linear-gradient(
+        to bottom,
+        #d65c59 50%,
+        #a33735 50%
+    );
 }
+
+/* RED ICONS - LOCKED */
+
 .red.locked .game-icon-wrap {
-  background: linear-gradient(
-    to bottom, #e6b8b7 50%, #c5817e 50%
-  );
+    background: linear-gradient(
+        to bottom,
+        #e6b8b7 50%,
+        #c5817e 50%
+    );
 }
 
-/* FEATURED ICON USES GREEN TWO-TONE */
+/* =====================================
+   FEATURED GAME ICON
+===================================== */
+
 .featured-icon-wrap {
-  width: 245px;
-  height: 245px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 12px;
-  isolation: isolate;
-  background: linear-gradient(
-    to bottom, #67b359 50%, #397b30 50%
-  );
+    width: 245px;
+    height: 245px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        to bottom,
+        #67b359 50%,
+        #397b30 50%
+    );
 }
+
 .featured-icon-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
+
 footer {
-  border-top: 1px solid #ccc;
-  padding: 30px 5%;
-  text-align: center;
-  font: 12px Arial, sans-serif;
-  color: #777;
+    border-top: 1px solid #ccc;
+    padding: 30px 5%;
+    text-align: center;
+    font: 12px Arial, sans-serif;
+    color: #777;
 }
-footer p { margin: 0 0 10px; }
 
-/* RESPONSIVE */
+footer p {
+    margin: 0 0 10px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
 @media(max-width: 750px) {
-  .featured { grid-template-columns: 1fr; }
-  .games-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-  }
+
+    .featured {
+        grid-template-columns: 1fr;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
 }
+
 @media(max-width: 480px) {
-  .games-grid { gap: 10px; }
-  .game-art { height: 125px; }
-  .day-number { font-size: 40px; }
-  .game-content { padding: 10px; gap: 8px; }
-  .game-icon-wrap { width: 34px; height: 34px; }
-  .game-details h3 { font-size: 15px; }
-  .game-footer { font-size: 9px; }
-  .brand-main { font-size: 22px; }
-  .brand-sub { font-size: 15px; }
+
+    .games-grid {
+        gap: 10px;
+    }
+
+    .game-art {
+        height: 125px;
+    }
+
+    .day-number {
+        font-size: 40px;
+    }
+
+    .game-content {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .game-icon-wrap {
+        width: 34px;
+        height: 34px;
+    }
+
+    .game-details h3 {
+        font-size: 15px;
+    }
+
+    .game-footer {
+        font-size: 9px;
+    }
+
+    .brand-main {
+        font-size: 22px;
+    }
+
+    .brand-sub {
+        font-size: 15px;
+    }
+
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- =====================================
+     HEADER
+===================================== -->
+
 <header>
-  <div class="topbar">
-    <div class="logo">
-      <span class="brand-main">LILY'S ADVENT</span>
-      <span class="brand-sub">DAILY GAMES</span>
+
+    <div class="topbar">
+
+        <div class="logo">
+
+            <span class="brand-main">
+                LILY'S ADVENT
+            </span>
+
+            <span class="brand-sub">
+                DAILY GAMES
+            </span>
+
+        </div>
+
     </div>
-  </div>
+
 </header>
 
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
 <nav>
-  <div class="nav-inner">
-    <a href="#featured">Featured</a>
-    <a href="#calendar">Advent Calendar</a>
-  </div>
+
+    <div class="nav-inner">
+
+        <a href="#featured">Featured</a>
+
+        <a href="#calendar">Advent Calendar</a>
+
+    </div>
+
 </nav>
 
+<!-- =====================================
+     FEATURED GAME
+===================================== -->
+
 <div class="hero-area">
-  <div class="hero-inner">
-    <section id="featured">
-      <h2 class="section-heading">
-        Today's Featured Game
-      </h2>
-      <div class="featured">
-        <div class="feature-image" id="featured-art">
-          <span class="featured-question">?</span>
-        </div>
-        <div class="feature-info">
-          <span class="tag" id="featured-tag">
-            COMING SOON
-          </span>
-          <h2 id="featured-title">
-            Your Advent Adventure Awaits
-          </h2>
-          <p id="featured-description">
-            A new puzzle unlocks each day at midnight.
-          </p>
-          <a id="featured-button"
-             class="play-button"
-             href="#calendar">
-            Explore Calendar
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
+
+    <div class="hero-inner">
+
+        <section id="featured">
+
+            <h2 class="section-heading">
+                Today's Featured Game
+            </h2>
+
+            <div class="featured">
+
+                <div class="feature-image" id="featured-art">
+
+                    <span class="featured-question">
+                        ?
+                    </span>
+
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="tag" id="featured-tag">
+                        COMING SOON
+                    </span>
+
+                    <h2 id="featured-title">
+                        Your Advent Adventure Awaits
+                    </h2>
+
+                    <p id="featured-description">
+                        A new puzzle unlocks each day at midnight.
+                    </p>
+
+                    <a
+                        id="featured-button"
+                        class="play-button"
+                        href="#calendar"
+                    >
+                        Explore Calendar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
 </div>
+
+<!-- =====================================
+     ADVENT CALENDAR
+===================================== -->
 
 <div class="calendar-area">
-  <div class="calendar-inner">
-    <section id="calendar">
-      <h2 class="section-heading calendar-heading">
-        The Advent Calendar
-      </h2>
-      <p class="calendar-intro">
-        Twelve days. Twelve puzzles.
-        A new door opens every midnight.
-        Select an unlocked day to play!
-      </p>
-      <div class="games-grid" id="games-grid"></div>
-    </section>
-  </div>
+
+    <div class="calendar-inner">
+
+        <section id="calendar">
+
+            <h2 class="section-heading calendar-heading">
+                The Advent Calendar
+            </h2>
+
+            <p class="calendar-intro">
+                Twelve days. Twelve puzzles.
+                A new door opens every midnight.
+                Select an unlocked day to play!
+            </p>
+
+            <div class="games-grid" id="games-grid"></div>
+
+        </section>
+
+    </div>
+
 </div>
 
+<!-- =====================================
+     FOOTER
+===================================== -->
+
 <footer>
-  <p>LILY'S ADVENT DAILY GAMES · 2026</p>
-  <p>Twelve days of puzzles and fun.</p>
+
+    <p>
+        LILY'S ADVENT DAILY GAMES · 2026
+    </p>
+
+    <p>
+        Twelve days of puzzles and fun.
+    </p>
+
 </footer>
+
 
 <script>
 
-// =======================================
+// ======================================
 // PREVIEW SETTINGS
-// =======================================
+// ======================================
 
-// Set true to preview Day 7.
-// Set false to use the actual date.
+// TRUE = Preview a specific day.
+// FALSE = Use the actual date.
 
 const PREVIEW_MODE = true;
+
+// Change this number to preview
+// any day between 0 and 12.
+
 const PREVIEW_DAY = 7;
 
-// =======================================
-// GAME INFORMATION
-// =======================================
+
+// ======================================
+// PUZZLE LINKS AND GAME ICONS
+// ======================================
 
 const PLACEHOLDER_LINK =
-  "https://en.wikipedia.org/wiki/Advent_calendar";
+    "https://en.wikipedia.org/wiki/Advent_calendar";
 
 const gameTypes = [
-  { name: "Wordle", icon: "wordle.webp" },
-  { name: "Strands", icon: "strands.webp" },
-  { name: "Connections", icon: "connections.webp" },
-  { name: "Mini Crossword", icon: "mini.webp" }
-];
 
-const greenDays = new Set([1, 3, 6, 8, 9, 11]);
+    {
+        name: "Wordle",
+        icon: "wordle.webp"
+    },
 
-const descriptions = [
-  "Your first daily puzzle.",
-  "A new challenge awaits.",
-  "Another puzzle to solve.",
-  "Keep your streak going.",
-  "A fresh daily challenge.",
-  "What will today's puzzle be?",
-  "Halfway through the calendar!",
-  "Time for another challenge.",
-  "Put your skills to the test.",
-  "The countdown continues.",
-  "Almost at the finish line.",
-  "The final advent puzzle!"
-];
+    {
+        name: "Strands",
+        icon: "strands.webp"
+    },
 
-// Change individual URLs here later.
+    {
+        name: "Connections",
+        icon: "connections.webp"
+    },
 
-const days = Array.from({ length: 12 }, (_, i) => ({
-  number: i + 1,
-  game: gameTypes[i % 4],
-  description: descriptions[i],
-  color: greenDays.has(i + 1) ? "green" : "red",
-  url: PLACEHOLDER_LINK
-}));
-
-// =======================================
-// DATE AND UNLOCK LOGIC
-// =======================================
-
-function unlockDate(n) {
-  return new Date(2026, 11, 12 + n, 0, 0, 0, 0);
-}
-
-function isUnlocked(n) {
-  if (PREVIEW_MODE) {
-    return n <= PREVIEW_DAY;
-  }
-  return Date.now() >= unlockDate(n).getTime();
-}
-
-// =======================================
-// CREATE CALENDAR
-// =======================================
-
-function renderCalendar() {
-  const container = document.getElementById("games-grid");
-  container.replaceChildren();
-
-  for (const day of days) {
-    const unlocked = isUnlocked(day.number);
-
-    const card = document.createElement(
-      unlocked ? "a" : "div"
-    );
-
-    card.className =
-      `game-card ${day.color} ${unlocked ? "unlocked" : "locked"}`;
-
-    if (unlocked) {
-      card.href = day.url;
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-      card.setAttribute(
-        "aria-label",
-        `Play Day ${day.number}: ${day.game.name}`
-      );
-    } else {
-      card.setAttribute(
-        "aria-label",
-        `Day ${day.number}: ${day.game.name}, locked`
-      );
+    {
+        name: "Mini Crossword",
+        icon: "mini.webp"
     }
 
-    // Coloured door
-    const art = document.createElement("div");
-    art.className = "game-art";
-    art.innerHTML = `
-      <span class="lock-icon">
-        ${unlocked ? "★" : "🔒"}
-      </span>
-      <span class="day-number">${day.number}</span>
-      <span class="day-label">
-        ${unlocked ? "UNLOCKED" : "COMING SOON"}
-      </span>
-    `;
+];
 
-    // Game details
-    const content = document.createElement("div");
-    content.className = "game-content";
+
+// ======================================
+// REMOVE WHITE BACKGROUNDS FROM ICONS
+// ======================================
+
+/*
+   This function converts white and
+   near-white pixels into transparency.
+
+   The original coloured parts of the
+   symbols remain unchanged.
+
+   The two-tone CSS background will then
+   be visible through transparent pixels.
+*/
+
+const processedIcons = new Map();
+
+function removeWhiteBackground(img) {
+
+    const originalSource = img.getAttribute("src");
+
+    // Reuse icons already processed.
+    if (processedIcons.has(originalSource)) {
+
+        img.src = processedIcons.get(originalSource);
+
+        return;
+    }
+
+    const source = new Image();
+
+    source.onload = function() {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = source.naturalWidth;
+        canvas.height = source.naturalHeight;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(source, 0, 0);
+
+        const imageData = ctx.getImageData(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const pixels = imageData.data;
+
+        for (let i = 0; i < pixels.length; i += 4) {
+
+            const r = pixels[i];
+            const g = pixels[i + 1];
+            const b = pixels[i + 2];
+
+            // Remove white / near-white pixels.
+            // Keep coloured symbol pixels intact.
+
+            const whiteness = Math.min(r, g, b);
+
+            if (whiteness > 245) {
+
+                pixels[i + 3] = 0;
+
+            }
+
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+
+        const transparentImage =
+            canvas.toDataURL("image/png");
+
+        processedIcons.set(
+            originalSource,
+            transparentImage
+        );
+
+        img.src = transparentImage;
+
+    };
+
+    source.onerror = function() {
+
+        console.warn(
+            "Could not load icon:",
+            originalSource
+        );
+
+    };
+
+    source.src = originalSource;
+
+}
+
+
+// ======================================
+// CALENDAR COLOURS
+// ======================================
+
+// Green days:
+// 1, 3, 6, 8, 9, 11
+
+const greenDays = new Set([
+    1, 3, 6, 8, 9, 11
+]);
+
+
+// ======================================
+// PUZZLE DESCRIPTIONS
+// ======================================
+
+const descriptions = [
+
+    "Your first daily puzzle.",
+
+    "A new challenge awaits.",
+
+    "Another puzzle to solve.",
+
+    "Keep your streak going.",
+
+    "A fresh daily challenge.",
+
+    "What will today's puzzle be?",
+
+    "Halfway through the calendar!",
+
+    "Time for another challenge.",
+
+    "Put your skills to the test.",
+
+    "The countdown continues.",
+
+    "Almost at the finish line.",
+
+    "The final advent puzzle!"
+
+];
+
+
+// ======================================
+// CREATE DAY INFORMATION
+// ======================================
+
+/*
+   Game rotation:
+
+   1  Wordle
+   2  Strands
+   3  Connections
+   4  Mini Crossword
+
+   Repeat three times.
+*/
+
+const days = Array.from(
+    { length: 12 },
+    (_, i) => ({
+
+        number: i + 1,
+
+        game: gameTypes[i % 4],
+
+        description: descriptions[i],
+
+        color: greenDays.has(i + 1)
+            ? "green"
+            : "red",
+
+        // Replace with individual puzzle URLs later.
+        url: PLACEHOLDER_LINK
+
+    })
+);
+
+
+// ======================================
+// UNLOCK DATE CALCULATIONS
+// ======================================
+
+// Day 1: December 13, 2026
+// Day 12: December 24, 2026
+
+function unlockDate(n) {
+
+    return new Date(
+        2026,
+        11,
+        12 + n,
+        0,
+        0,
+        0,
+        0
+    );
+
+}
+
+
+// ======================================
+// CHECK IF A DAY IS UNLOCKED
+// ======================================
+
+function isUnlocked(n) {
+
+    // Preview mode overrides actual dates.
+
+    if (PREVIEW_MODE) {
+
+        return n <= PREVIEW_DAY;
+
+    }
+
+    return Date.now() >= unlockDate(n).getTime();
+
+}
+
+
+// ======================================
+// CREATE CALENDAR DOORS
+// ======================================
+
+function renderCalendar() {
+
+    const container =
+        document.getElementById("games-grid");
+
+    container.replaceChildren();
+
+    for (const day of days) {
+
+        const unlocked = isUnlocked(day.number);
+
+        const card = document.createElement(
+            unlocked ? "a" : "div"
+        );
+
+        card.className =
+            `game-card ${day.color} ${
+                unlocked ? "unlocked" : "locked"
+            }`;
+
+        // Clickable only after unlocking.
+
+        if (unlocked) {
+
+            card.href = day.url;
+
+            card.target = "_blank";
+
+            card.rel = "noopener noreferrer";
+
+            card.setAttribute(
+                "aria-label",
+                `Play Day ${day.number}: ${day.game.name}`
+            );
+
+        } else {
+
+            card.setAttribute(
+                "aria-label",
+                `Day ${day.number}: ${day.game.name}, locked`
+            );
+
+        }
+
+
+        // ==================================
+        // COLOURED NUMBERED DOOR
+        // ==================================
+
+        const art = document.createElement("div");
+
+        art.className = "game-art";
+
+        art.innerHTML = `
+
+            <span class="lock-icon">
+                ${unlocked ? "★" : "🔒"}
+            </span>
+
+            <span class="day-number">
+                ${day.number}
+            </span>
+
+            <span class="day-label">
+                ${unlocked ? "UNLOCKED" : "COMING SOON"}
+            </span>
+
+        `;
+
+
+        // ==================================
+        // GAME ICON AND DETAILS
+        // ==================================
+
+        const content = document.createElement("div");
+
+        content.className = "game-content";
+
+
+        // Two-tone icon background.
+
+        const iconWrap = document.createElement("div");
+
+        iconWrap.className = "game-icon-wrap";
+
+
+        // Original game symbol.
+
+        const img = document.createElement("img");
+
+        img.className = "game-icon";
+
+        img.src = day.game.icon;
+
+        img.alt = day.game.name + " icon";
+
+
+        // Convert white areas to transparency.
+
+        removeWhiteBackground(img);
+
+
+        iconWrap.appendChild(img);
+
+
+        // Game title and description.
+
+        const details = document.createElement("div");
+
+        details.className = "game-details";
+
+
+        const heading = document.createElement("h3");
+
+        heading.textContent =
+            `Day ${day.number} · ${day.game.name}`;
+
+
+        const description = document.createElement("p");
+
+        description.textContent = unlocked
+            ? day.description
+            : "This puzzle hasn't been unlocked yet.";
+
+
+        // Date and status.
+
+        const footer = document.createElement("div");
+
+        footer.className = "game-footer";
+
+
+        const date = document.createElement("span");
+
+        date.textContent = `DEC ${12 + day.number}`;
+
+
+        const status = document.createElement("span");
+
+        status.className = "status";
+
+        status.textContent = unlocked
+            ? "PLAY NOW →"
+            : "LOCKED";
+
+
+        footer.append(date, status);
+
+        details.append(
+            heading,
+            description,
+            footer
+        );
+
+        content.append(
+            iconWrap,
+            details
+        );
+
+        card.append(
+            art,
+            content
+        );
+
+        container.appendChild(card);
+
+    }
+
+}
+
+
+// ======================================
+// UPDATE FEATURED GAME
+// ======================================
+
+function updateFeatured() {
+
+    const art =
+        document.getElementById("featured-art");
+
+    const tag =
+        document.getElementById("featured-tag");
+
+    const title =
+        document.getElementById("featured-title");
+
+    const description =
+        document.getElementById("featured-description");
+
+    const button =
+        document.getElementById("featured-button");
+
+
+    // Find the latest unlocked day.
+
+    const latest = [...days]
+        .reverse()
+        .find(day => isUnlocked(day.number));
+
+
+    art.replaceChildren();
+
+
+    // ==================================
+    // BEFORE FIRST DAY
+    // ==================================
+
+    if (!latest) {
+
+        const question = document.createElement("span");
+
+        question.className = "featured-question";
+
+        question.textContent = "?";
+
+        art.appendChild(question);
+
+
+        tag.textContent =
+            "COMING SOON · DECEMBER 13";
+
+
+        title.textContent =
+            "Your Advent Adventure Awaits";
+
+
+        description.textContent =
+            "The first puzzle unlocks at midnight " +
+            "on December 13, 2026. Come back to " +
+            "begin your 12-day adventure!";
+
+
+        button.textContent = "Explore Calendar";
+
+        button.href = "#calendar";
+
+        button.removeAttribute("target");
+
+        button.removeAttribute("rel");
+
+        return;
+
+    }
+
+
+    // ==================================
+    // AFTER FIRST DAY UNLOCKS
+    // ==================================
 
     const iconWrap = document.createElement("div");
-    iconWrap.className = "game-icon-wrap";
+
+    iconWrap.className = "featured-icon-wrap";
+
 
     const img = document.createElement("img");
-    img.className = "game-icon";
-    img.src = day.game.icon;
-    img.alt = day.game.name + " icon";
+
+    img.src = latest.game.icon;
+
+    img.alt = latest.game.name + " symbol";
+
+
+    // Remove white background from symbol.
+
+    removeWhiteBackground(img);
+
 
     iconWrap.appendChild(img);
 
-    const details = document.createElement("div");
-    details.className = "game-details";
+    art.appendChild(iconWrap);
 
-    const heading = document.createElement("h3");
-    heading.textContent =
-      `Day ${day.number} · ${day.game.name}`;
 
-    const description = document.createElement("p");
-    description.textContent = unlocked
-      ? day.description
-      : "This puzzle hasn't been unlocked yet.";
+    // Update featured text.
 
-    const footer = document.createElement("div");
-    footer.className = "game-footer";
+    tag.textContent =
+        `FEATURED PUZZLE · DECEMBER ${
+            12 + latest.number
+        }`;
 
-    const date = document.createElement("span");
-    date.textContent = `DEC ${12 + day.number}`;
 
-    const status = document.createElement("span");
-    status.className = "status";
-    status.textContent = unlocked ? "PLAY NOW →" : "LOCKED";
+    title.textContent =
+        `Day ${latest.number} · ${latest.game.name}`;
 
-    footer.append(date, status);
-    details.append(heading, description, footer);
-    content.append(iconWrap, details);
-    card.append(art, content);
 
-    container.appendChild(card);
-  }
-}
-
-// =======================================
-// FEATURED GAME
-// =======================================
-
-function updateFeatured() {
-  const art = document.getElementById("featured-art");
-  const tag = document.getElementById("featured-tag");
-  const title = document.getElementById("featured-title");
-  const description =
-    document.getElementById("featured-description");
-  const button = document.getElementById("featured-button");
-
-  const latest = [...days].reverse()
-    .find(day => isUnlocked(day.number));
-
-  art.replaceChildren();
-
-  if (!latest) {
-    const question = document.createElement("span");
-    question.className = "featured-question";
-    question.textContent = "?";
-    art.appendChild(question);
-
-    tag.textContent = "COMING SOON · DECEMBER 13";
-    title.textContent = "Your Advent Adventure Awaits";
     description.textContent =
-      "The first puzzle unlocks at midnight on " +
-      "December 13, 2026. Come back to begin " +
-      "your 12-day adventure!";
+        `${latest.description} Play the latest ` +
+        `unlocked ${latest.game.name} puzzle!`;
 
-    button.textContent = "Explore Calendar";
-    button.href = "#calendar";
-    button.removeAttribute("target");
-    button.removeAttribute("rel");
-    return;
-  }
 
-  const iconWrap = document.createElement("div");
-  iconWrap.className = "featured-icon-wrap";
+    // Update featured link.
 
-  const img = document.createElement("img");
-  img.src = latest.game.icon;
-  img.alt = latest.game.name + " symbol";
+    button.textContent = "Play Featured Puzzle";
 
-  iconWrap.appendChild(img);
-  art.appendChild(iconWrap);
+    button.href = latest.url;
 
-  tag.textContent =
-    `FEATURED PUZZLE · DECEMBER ${12 + latest.number}`;
+    button.target = "_blank";
 
-  title.textContent =
-    `Day ${latest.number} · ${latest.game.name}`;
+    button.rel = "noopener noreferrer";
 
-  description.textContent =
-    `${latest.description} Play the latest unlocked ` +
-    `${latest.game.name} puzzle!`;
-
-  button.textContent = "Play Featured Puzzle";
-  button.href = latest.url;
-  button.target = "_blank";
-  button.rel = "noopener noreferrer";
 }
 
-// =======================================
-// AUTOMATIC REFRESH
-// =======================================
+
+// ======================================
+// REFRESH WEBSITE
+// ======================================
 
 function refresh() {
-  renderCalendar();
-  updateFeatured();
+
+    renderCalendar();
+
+    updateFeatured();
+
 }
+
+
+// ======================================
+// AUTOMATIC MIDNIGHT REFRESH
+// ======================================
 
 function scheduleNextMidnight() {
-  const now = new Date();
-  const next = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() + 1
-  );
 
-  setTimeout(() => {
-    refresh();
-    scheduleNextMidnight();
-  }, next.getTime() - now.getTime() + 150);
+    const now = new Date();
+
+    const next = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1
+    );
+
+    const delay =
+        next.getTime() - now.getTime() + 150;
+
+    setTimeout(() => {
+
+        refresh();
+
+        scheduleNextMidnight();
+
+    }, delay);
+
 }
+
+
+// ======================================
+// INITIALIZE WEBSITE
+// ======================================
+
+// Display the calendar and featured game.
 
 refresh();
 
+
+// Only schedule midnight updates when
+// preview mode is disabled.
+
 if (!PREVIEW_MODE) {
-  scheduleNextMidnight();
+
+    scheduleNextMidnight();
+
 }
 
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) refresh();
-});
+
+// Refresh when returning to the browser tab.
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (!document.hidden) {
+
+            refresh();
+
+        }
+
+    }
+);
 
 </script>
+
 </body>
 </html>
