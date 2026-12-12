@@ -563,7 +563,7 @@ footer p {
 
 <footer>
     <p>LILY'S ADVENT DAILY GAMES · 2026</p>
-    <p>Twelve days of puzzles and fun.</p>
+    <p>I hope you enjoy! Love you so much Lil.</p>
 </footer>
 
 <script>
@@ -572,14 +572,13 @@ footer p {
 // PREVIEW SETTINGS
 // ======================================
 
-// true = Preview a specific day.
-// false = Use actual calendar dates.
+// false = Use the real calendar dates.
+// The website is ready to publish!
 
-const PREVIEW_MODE = true;
+const PREVIEW_MODE = false;
 
-// 0 = Before Day 1
-// 7 = Preview December 19
-// 12 = All doors unlocked
+// This setting only matters if
+// PREVIEW_MODE is changed to true.
 
 const PREVIEW_DAY = 7;
 
@@ -1053,8 +1052,8 @@ function scheduleNextMidnight() {
 
 refresh();
 
-// Schedule midnight updates only
-// when using the actual dates.
+// Automatic midnight updates are enabled
+// because PREVIEW_MODE is false.
 
 if (!PREVIEW_MODE) {
     scheduleNextMidnight();
