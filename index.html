@@ -1,36 +1,758 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lily's Advent Daily Games</title>
+
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#121212;background:white;font-family:Georgia,'Times New Roman',serif}header{border-bottom:1px solid #ddd;padding:16px 5%}.topbar{max-width:1250px;margin:auto}.logo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.brand-main{font-size:29px;font-weight:bold;letter-spacing:-1.5px}.brand-sub{font:20px Arial,sans-serif;letter-spacing:-.5px}nav{border-bottom:1px solid #ddd;padding:13px 5%;font:700 13px Arial,sans-serif}.nav-inner{max-width:1250px;margin:auto;display:flex;gap:28px}nav a{color:#333;text-decoration:none}.hero-area{background:#67b359;padding:35px 25px 35px}.hero-inner,.calendar-inner{max-width:1100px;margin:auto}.page-heading{font-size:35px;margin:0 0 8px}.subtitle{font:14px Arial,sans-serif;color:#243d20;margin:0 0 30px}.section-heading{font-size:23px;border-bottom:1px solid #355b30;padding-bottom:12px;margin:0 0 20px}.featured{display:grid;grid-template-columns:1.3fr 1fr;gap:30px}.feature-image{background:#e8e8e8;height:280px;display:flex;align-items:center;justify-content:center}.crossword{display:grid;grid-template-columns:repeat(7,34px);grid-template-rows:repeat(7,34px);border:2px solid #111}.square{border:1px solid #222;background:white}.square.black{background:#111}.feature-info{display:flex;flex-direction:column;justify-content:center}.tag{font:700 11px Arial,sans-serif;color:#244d22;margin-bottom:12px}.feature-info h2{font-size:31px;margin:0 0 12px}.feature-info p{font-size:15px;line-height:1.6;color:#243d20;margin:0 0 20px}.play-button{align-self:flex-start;padding:11px 25px;background:white;color:#315b2c;border:1px solid #315b2c;border-radius:4px;font:700 13px Arial,sans-serif;text-decoration:none}.play-button:hover{background:#eaf3e7}.play-button.disabled{opacity:.65;pointer-events:none}.calendar-area{padding:35px 25px}.calendar-heading{border-color:#ccc}.calendar-intro{font:14px/1.6 Arial,sans-serif;color:#666;margin:-5px 0 22px}.games-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.game-card{border:1px solid #ddd;border-radius:6px;overflow:hidden;color:inherit;text-decoration:none;background:white;transition:transform .2s,box-shadow .2s}.game-card.unlocked:hover{transform:translateY(-4px);box-shadow:0 5px 14px #0002}.game-card.locked{cursor:not-allowed}.game-art{height:145px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}.game-card.green.unlocked .game-art{background:#67b359}.game-card.red.unlocked .game-art{background:#d65c59}.game-card.green.locked .game-art{background:#b9d6b3}.game-card.red.locked .game-art{background:#e6b8b7}.day-number{font-size:49px;font-weight:bold;line-height:1;color:#171717}.day-label{font:700 10px Arial,sans-serif;letter-spacing:2px;margin-top:10px;color:#242424}.lock-icon{position:absolute;top:12px;right:14px;font-size:19px}.game-content{padding:15px;display:flex;gap:11px;align-items:flex-start}.game-icon{width:45px;height:45px;object-fit:contain;border-radius:7px;flex-shrink:0;background:#000}.game-details{min-width:0;flex:1}.game-details h3{font-size:18px;margin:0 0 7px}.game-details p{font:12px/1.5 Arial,sans-serif;color:#777;min-height:37px;margin:0}.game-footer{display:flex;justify-content:space-between;gap:5px;margin-top:12px;font:11px Arial,sans-serif;color:#777}.status{font-weight:bold;color:#999}.unlocked .status{color:#356a41}.game-card:focus-visible,.play-button:focus-visible{outline:3px solid #184d96;outline-offset:3px}footer{border-top:1px solid #ccc;padding:30px 5%;text-align:center;font:12px Arial,sans-serif;color:#777}footer p{margin:0 0 10px}@media(max-width:750px){.featured{grid-template-columns:1fr}.games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}@media(max-width:480px){.games-grid{gap:10px}.game-art{height:125px}.day-number{font-size:40px}.game-content{padding:10px;gap:8px}.game-icon{width:34px;height:34px}.game-details h3{font-size:15px}.game-footer{font-size:9px}.page-heading{font-size:29px}.brand-main{font-size:22px}.brand-sub{font-size:15px}}
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: #121212;
+    background: white;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* HEADER */
+
+header {
+    border-bottom: 1px solid #ddd;
+    padding: 16px 5%;
+}
+
+.topbar {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.brand-main {
+    font-size: 29px;
+    font-weight: bold;
+    letter-spacing: -1.5px;
+}
+
+.brand-sub {
+    font: 20px Arial, sans-serif;
+    letter-spacing: -0.5px;
+}
+
+/* NAVIGATION */
+
+nav {
+    border-bottom: 1px solid #ddd;
+    padding: 13px 5%;
+    font: 700 13px Arial, sans-serif;
+}
+
+.nav-inner {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+}
+
+/* GREEN FEATURED AREA */
+
+.hero-area {
+    background: #67b359;
+    padding: 35px 25px;
+}
+
+.hero-inner,
+.calendar-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-heading {
+    font-size: 23px;
+    border-bottom: 1px solid #355b30;
+    padding-bottom: 12px;
+    margin: 0 0 20px;
+}
+
+.featured {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 30px;
+}
+
+.feature-image {
+    background: transparent;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.featured-icon {
+    width: min(245px, 75%);
+    height: 245px;
+    object-fit: contain;
+    background: transparent;
+}
+
+.featured-question {
+    font: 700 190px Georgia, serif;
+    color: #173e19;
+    line-height: 1;
+}
+
+.feature-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    font: 700 11px Arial, sans-serif;
+    color: #244d22;
+    margin-bottom: 12px;
+}
+
+.feature-info h2 {
+    font-size: 31px;
+    margin: 0 0 12px;
+}
+
+.feature-info p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #243d20;
+    margin: 0 0 20px;
+}
+
+.play-button {
+    align-self: flex-start;
+    padding: 11px 25px;
+    background: white;
+    color: #315b2c;
+    border: 1px solid #315b2c;
+    border-radius: 4px;
+    font: 700 13px Arial, sans-serif;
+    text-decoration: none;
+}
+
+.play-button:hover {
+    background: #eaf3e7;
+}
+
+/* ADVENT CALENDAR */
+
+.calendar-area {
+    background: white;
+    padding: 35px 25px;
+}
+
+.calendar-heading {
+    border-color: #ccc;
+}
+
+.calendar-intro {
+    font: 14px/1.6 Arial, sans-serif;
+    color: #666;
+    margin: -5px 0 22px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    background: white;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.game-card.unlocked:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 14px #0002;
+}
+
+.game-card.locked {
+    cursor: not-allowed;
+}
+
+/* DOOR COLOURS */
+
+.game-art {
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.game-card.green.unlocked .game-art {
+    background: #67b359;
+}
+
+.game-card.red.unlocked .game-art {
+    background: #d65c59;
+}
+
+.game-card.green.locked .game-art {
+    background: #b9d6b3;
+}
+
+.game-card.red.locked .game-art {
+    background: #e6b8b7;
+}
+
+.day-number {
+    font-size: 49px;
+    font-weight: bold;
+    line-height: 1;
+    color: #171717;
+}
+
+.day-label {
+    font: 700 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    color: #242424;
+}
+
+.lock-icon {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 19px;
+}
+
+/* GAME DETAILS AND ICONS */
+
+.game-content {
+    padding: 15px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+}
+
+.game-icon {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.game-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.game-details h3 {
+    font-size: 18px;
+    margin: 0 0 7px;
+}
+
+.game-details p {
+    font: 12px/1.5 Arial, sans-serif;
+    color: #777;
+    min-height: 37px;
+    margin: 0;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 12px;
+    font: 11px Arial, sans-serif;
+    color: #777;
+}
+
+.status {
+    font-weight: bold;
+    color: #999;
+}
+
+.unlocked .status {
+    color: #356a41;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #ccc;
+    padding: 30px 5%;
+    text-align: center;
+    font: 12px Arial, sans-serif;
+    color: #777;
+}
+
+footer p {
+    margin: 0 0 10px;
+}
+
+/* MOBILE LAYOUT */
+
+@media(max-width: 750px) {
+    .featured {
+        grid-template-columns: 1fr;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media(max-width: 480px) {
+    .games-grid {
+        gap: 10px;
+    }
+
+    .game-art {
+        height: 125px;
+    }
+
+    .day-number {
+        font-size: 40px;
+    }
+
+    .game-content {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .game-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .game-details h3 {
+        font-size: 15px;
+    }
+
+    .game-footer {
+        font-size: 9px;
+    }
+
+    .brand-main {
+        font-size: 22px;
+    }
+
+    .brand-sub {
+        font-size: 15px;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><div class="topbar"><div class="logo"><span class="brand-main">Lily's ADVENT</span><span class="brand-sub">DAILY GAMES</span></div></div></header>
-<nav><div class="nav-inner"><a href="#featured">Featured</a><a href="#calendar">Advent Calendar</a></div></nav>
-<div class="hero-area"><div class="hero-inner"><h1 class="page-heading">Games</h1><p class="subtitle">A new day. A new puzzle. Play something wonderful.</p><section id="featured"><h2 class="section-heading">Today's Featured Game</h2><div class="featured"><div class="feature-image"><div class="crossword" id="crossword" aria-hidden="true"></div></div><div class="feature-info"><span class="tag" id="featured-tag">ADVENT EDITION · 2026</span><h2 id="featured-title">Your Advent Adventure Awaits</h2><p id="featured-description">A new puzzle unlocks each day at midnight.</p><a id="featured-button" class="play-button" href="#calendar">Explore Calendar</a></div></div></section></div></div>
-<div class="calendar-area"><div class="calendar-inner"><section id="calendar"><h2 class="section-heading calendar-heading">The Advent Calendar</h2><p class="calendar-intro">Twelve days. Twelve puzzles. A new door opens every midnight. Select an unlocked day to play!</p><div class="games-grid" id="games-grid"></div></section></div></div>
-<footer><p>LILY'S ADVENT DAILY GAMES · 2026</p><p>Twelve days of puzzles and fun.</p></footer>
+
+<!-- HEADER -->
+
+<header>
+    <div class="topbar">
+        <div class="logo">
+            <span class="brand-main">Lily's ADVENT</span>
+            <span class="brand-sub">DAILY GAMES</span>
+        </div>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="nav-inner">
+        <a href="#featured">Featured</a>
+        <a href="#calendar">Advent Calendar</a>
+    </div>
+</nav>
+
+<!-- FEATURED GAME -->
+
+<div class="hero-area">
+    <div class="hero-inner">
+
+        <section id="featured">
+
+            <h2 class="section-heading">
+                Today's Featured Game
+            </h2>
+
+            <div class="featured">
+
+                <div class="feature-image" id="featured-art">
+                    <span class="featured-question">?</span>
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="tag" id="featured-tag">
+                        COMING SOON · DECEMBER 13
+                    </span>
+
+                    <h2 id="featured-title">
+                        Your Advent Adventure Awaits
+                    </h2>
+
+                    <p id="featured-description">
+                        A new puzzle unlocks each day at midnight.
+                    </p>
+
+                    <a id="featured-button"
+                       class="play-button"
+                       href="#calendar">
+                        Explore Calendar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
+<!-- ADVENT CALENDAR -->
+
+<div class="calendar-area">
+    <div class="calendar-inner">
+
+        <section id="calendar">
+
+            <h2 class="section-heading calendar-heading">
+                The Advent Calendar
+            </h2>
+
+            <p class="calendar-intro">
+                Twelve days. Twelve puzzles.
+                A new door opens every midnight.
+                Select an unlocked day to play!
+            </p>
+
+            <div class="games-grid" id="games-grid"></div>
+
+        </section>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>LILY'S ADVENT DAILY GAMES · 2026</p>
+    <p>Twelve days of puzzles and fun.</p>
+</footer>
+
 <script>
-const blackSquares=new Set([2,5,7,11,13,17,19,21,25,27,29,33,35,39,41,45,47]);
-const crossword=document.getElementById('crossword');for(let i=0;i<49;i++){const s=document.createElement('div');s.className='square'+(blackSquares.has(i)?' black':'');crossword.appendChild(s)}
-// Replace each day's url with the corresponding puzzle link when ready.
-const PLACEHOLDER_LINK='https://en.wikipedia.org/wiki/Advent_calendar';
-const gameTypes=[{name:'Wordle',icon:'wordle.webp'},{name:'Strands',icon:'strands.webp'},{name:'Connections',icon:'connections.webp'},{name:'Mini Crossword',icon:'mini.webp'}];
-const greenDays=new Set([1,3,6,8,9,11]);
-const descriptions=['Your first daily puzzle.','A new challenge awaits.','Another puzzle to solve.','Keep your streak going.','A fresh daily challenge.','What will today\'s puzzle be?','Halfway through the calendar!','Time for another challenge.','Put your skills to the test.','The countdown continues.','Almost at the finish line.','The final advent puzzle!'];
-const days=Array.from({length:12},(_,i)=>({number:i+1,game:gameTypes[i%4],description:descriptions[i],color:greenDays.has(i+1)?'green':'red',url:PLACEHOLDER_LINK}));
-// Dates use the visitor's local timezone, with the first unlock on December 13, 2026.
-function unlockDate(n){return new Date(2026,11,12+n,0,0,0,0)}
-function isUnlocked(n){return Date.now()>=unlockDate(n).getTime()}
-function renderCalendar(){const container=document.getElementById('games-grid');container.replaceChildren();for(const day of days){const unlocked=isUnlocked(day.number);const card=document.createElement(unlocked?'a':'div');card.className=`game-card ${day.color} ${unlocked?'unlocked':'locked'}`;if(unlocked){card.href=day.url;card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label',`Play Day ${day.number}: ${day.game.name}`)}else{card.setAttribute('aria-label',`Day ${day.number}: ${day.game.name}, locked until December ${12+day.number}`)}const art=document.createElement('div');art.className='game-art';art.innerHTML=`<span class="lock-icon" aria-hidden="true">${unlocked?'★':'🔒'}</span><span class="day-number">${day.number}</span><span class="day-label">${unlocked?'UNLOCKED':'COMING SOON'}</span>`;const content=document.createElement('div');content.className='game-content';const img=document.createElement('img');img.className='game-icon';img.src=day.game.icon;img.alt=day.game.name+' icon';const details=document.createElement('div');details.className='game-details';const h=document.createElement('h3');h.textContent=`Day ${day.number} · ${day.game.name}`;const p=document.createElement('p');p.textContent=unlocked?day.description:'This puzzle hasn\'t been unlocked yet.';const foot=document.createElement('div');foot.className='game-footer';const date=document.createElement('span');date.textContent=`DEC ${12+day.number}`;const status=document.createElement('span');status.className='status';status.textContent=unlocked?'PLAY NOW →':'LOCKED';foot.append(date,status);details.append(h,p,foot);content.append(img,details);card.append(art,content);container.appendChild(card)}}
-function updateFeatured(){const latest=[...days].reverse().find(d=>isUnlocked(d.number));const tag=document.getElementById('featured-tag'),title=document.getElementById('featured-title'),description=document.getElementById('featured-description'),button=document.getElementById('featured-button');if(!latest){tag.textContent='COMING SOON · DECEMBER 13';title.textContent='Your Advent Adventure Awaits';description.textContent='The first puzzle unlocks at midnight on December 13, 2026. Come back to begin your 12-day adventure!';button.textContent='Explore Calendar';button.href='#calendar';button.removeAttribute('target');button.classList.remove('disabled');return}tag.textContent=`FEATURED PUZZLE · DECEMBER ${12+latest.number}`;title.textContent=`Day ${latest.number} · ${latest.game.name}`;description.textContent=`${latest.description} Play the latest unlocked ${latest.game.name} puzzle!`;button.textContent='Play Featured Puzzle';button.href=latest.url;button.target='_blank';button.rel='noopener noreferrer';button.classList.remove('disabled')}
-function refresh(){renderCalendar();updateFeatured()}
-function scheduleNextMidnight(){const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);setTimeout(()=>{refresh();scheduleNextMidnight()},next.getTime()-now.getTime()+150)}
-refresh();scheduleNextMidnight();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+
+// ======================================
+// PUZZLE LINKS AND GAME ICONS
+// ======================================
+
+const PLACEHOLDER_LINK =
+    "https://en.wikipedia.org/wiki/Advent_calendar";
+
+const gameTypes = [
+    { name: "Wordle", icon: "wordle.webp" },
+    { name: "Strands", icon: "strands.webp" },
+    { name: "Connections", icon: "connections.webp" },
+    { name: "Mini Crossword", icon: "mini.webp" }
+];
+
+// Green: 1, 3, 6, 8, 9, 11
+// Red: all remaining days
+
+const greenDays = new Set([1, 3, 6, 8, 9, 11]);
+
+const descriptions = [
+    "Your first daily puzzle.",
+    "A new challenge awaits.",
+    "Another puzzle to solve.",
+    "Keep your streak going.",
+    "A fresh daily challenge.",
+    "What will today's puzzle be?",
+    "Halfway through the calendar!",
+    "Time for another challenge.",
+    "Put your skills to the test.",
+    "The countdown continues.",
+    "Almost at the finish line.",
+    "The final advent puzzle!"
+];
+
+// Edit the URL for each day here when ready.
+
+const days = Array.from({ length: 12 }, (_, i) => ({
+    number: i + 1,
+    game: gameTypes[i % 4],
+    description: descriptions[i],
+    color: greenDays.has(i + 1) ? "green" : "red",
+    url: PLACEHOLDER_LINK
+}));
+
+
+// ======================================
+// UNLOCK DATES
+// ======================================
+
+// Day 1: December 13, 2026
+// Day 12: December 24, 2026
+
+function unlockDate(n) {
+    return new Date(2026, 11, 12 + n, 0, 0, 0, 0);
+}
+
+function isUnlocked(n) {
+    return Date.now() >= unlockDate(n).getTime();
+}
+
+
+// ======================================
+// CREATE THE 12 CALENDAR DOORS
+// ======================================
+
+function renderCalendar() {
+
+    const container = document.getElementById("games-grid");
+
+    container.replaceChildren();
+
+    for (const day of days) {
+
+        const unlocked = isUnlocked(day.number);
+
+        const card = document.createElement(
+            unlocked ? "a" : "div"
+        );
+
+        card.className =
+            `game-card ${day.color} ${unlocked ? "unlocked" : "locked"}`;
+
+        if (unlocked) {
+
+            card.href = day.url;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+
+            card.setAttribute(
+                "aria-label",
+                `Play Day ${day.number}: ${day.game.name}`
+            );
+
+        } else {
+
+            card.setAttribute(
+                "aria-label",
+                `Day ${day.number}: ${day.game.name}, locked`
+            );
+
+        }
+
+        // Numbered coloured section
+
+        const art = document.createElement("div");
+        art.className = "game-art";
+
+        art.innerHTML = `
+            <span class="lock-icon">
+                ${unlocked ? "★" : "🔒"}
+            </span>
+
+            <span class="day-number">
+                ${day.number}
+            </span>
+
+            <span class="day-label">
+                ${unlocked ? "UNLOCKED" : "COMING SOON"}
+            </span>
+        `;
+
+        // Game icon and information
+
+        const content = document.createElement("div");
+        content.className = "game-content";
+
+        const img = document.createElement("img");
+        img.className = "game-icon";
+        img.src = day.game.icon;
+        img.alt = day.game.name + " icon";
+
+        const details = document.createElement("div");
+        details.className = "game-details";
+
+        const heading = document.createElement("h3");
+        heading.textContent =
+            `Day ${day.number} · ${day.game.name}`;
+
+        const description = document.createElement("p");
+
+        description.textContent = unlocked
+            ? day.description
+            : "This puzzle hasn't been unlocked yet.";
+
+        const footer = document.createElement("div");
+        footer.className = "game-footer";
+
+        const date = document.createElement("span");
+        date.textContent = `DEC ${12 + day.number}`;
+
+        const status = document.createElement("span");
+        status.className = "status";
+
+        status.textContent = unlocked
+            ? "PLAY NOW →"
+            : "LOCKED";
+
+        footer.append(date, status);
+        details.append(heading, description, footer);
+        content.append(img, details);
+        card.append(art, content);
+
+        container.appendChild(card);
+    }
+}
+
+
+// ======================================
+// UPDATE TODAY'S FEATURED GAME
+// ======================================
+
+function updateFeatured() {
+
+    const art = document.getElementById("featured-art");
+
+    const latest = [...days]
+        .reverse()
+        .find(day => isUnlocked(day.number));
+
+    const tag = document.getElementById("featured-tag");
+    const title = document.getElementById("featured-title");
+    const description =
+        document.getElementById("featured-description");
+    const button = document.getElementById("featured-button");
+
+    // BEFORE DAY 1: SHOW QUESTION MARK
+
+    if (!latest) {
+
+        art.replaceChildren();
+
+        const question = document.createElement("span");
+        question.className = "featured-question";
+        question.textContent = "?";
+
+        art.appendChild(question);
+
+        tag.textContent = "COMING SOON · DECEMBER 13";
+
+        title.textContent = "Your Advent Adventure Awaits";
+
+        description.textContent =
+            "The first puzzle unlocks at midnight on " +
+            "December 13, 2026. Come back to begin " +
+            "your 12-day adventure!";
+
+        button.textContent = "Explore Calendar";
+        button.href = "#calendar";
+        button.removeAttribute("target");
+
+        return;
+    }
+
+    // AFTER UNLOCK: SHOW TODAY'S GAME ICON
+
+    art.replaceChildren();
+
+    const featuredImg = document.createElement("img");
+
+    featuredImg.className = "featured-icon";
+    featuredImg.src = latest.game.icon;
+    featuredImg.alt = latest.game.name + " symbol";
+
+    art.appendChild(featuredImg);
+
+    tag.textContent =
+        `FEATURED PUZZLE · DECEMBER ${12 + latest.number}`;
+
+    title.textContent =
+        `Day ${latest.number} · ${latest.game.name}`;
+
+    description.textContent =
+        `${latest.description} Play the latest unlocked ` +
+        `${latest.game.name} puzzle!`;
+
+    button.textContent = "Play Featured Puzzle";
+    button.href = latest.url;
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+}
+
+
+// ======================================
+// AUTOMATIC REFRESH AT MIDNIGHT
+// ======================================
+
+function refresh() {
+    renderCalendar();
+    updateFeatured();
+}
+
+function scheduleNextMidnight() {
+
+    const now = new Date();
+
+    const next = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1
+    );
+
+    setTimeout(() => {
+
+        refresh();
+        scheduleNextMidnight();
+
+    }, next.getTime() - now.getTime() + 150);
+}
+
+// Initial display
+refresh();
+
+// Update automatically at midnight
+scheduleNextMidnight();
+
+// Refresh if someone returns to an open browser tab
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        refresh();
+    }
+});
+
 </script>
+
 </body>
 </html>
