@@ -268,11 +268,6 @@ nav a {
     min-height: 140px;
 }
 
-/*
-   The entire bottom section is darker
-   than the matching top section.
-*/
-
 /* Unlocked green doors */
 .game-card.green.unlocked .game-content {
     background: #509447;
@@ -337,11 +332,8 @@ nav a {
 ===================================== */
 
 /*
-   No colour blending or white-pixel
-   removal is applied to the icons.
-
-   The artwork remains exactly as it
-   appears in the original image files.
+   Preserve original game artwork,
+   including white icon backgrounds.
 */
 
 .game-icon-wrap {
@@ -586,7 +578,7 @@ footer p {
 // ======================================
 
 // true = Preview a specific day.
-// false = Use the real calendar dates.
+// false = Use the actual calendar dates.
 
 const PREVIEW_MODE = true;
 
@@ -598,11 +590,8 @@ const PREVIEW_DAY = 12;
 
 
 // ======================================
-// PUZZLE LINKS AND GAME ICONS
+// GAME ICONS
 // ======================================
-
-const PLACEHOLDER_LINK =
-    "https://en.wikipedia.org/wiki/Advent_calendar";
 
 const gameTypes = [
     {
@@ -622,6 +611,61 @@ const gameTypes = [
         icon: "mini.webp"
     }
 ];
+
+
+// ======================================
+// ALL 12 PUZZLE LINKS
+// ======================================
+
+/*
+   All URLs are assigned to their
+   corresponding advent calendar days.
+
+   Days 1, 5, 9: Wordle
+   Days 2, 6, 10: Strands
+   Days 3, 7, 11: Connections
+   Days 4, 8, 12: Mini Crossword
+*/
+
+const puzzleLinks = {
+
+    // DAY 1 - WORDLE
+    1: "https://mywordle.strivemath.com/?word=lseld",
+
+    // DAY 2 - STRANDS
+    2: "https://customstrandsnyt.com/play/LilysAdventDay-Asnackwhenyoureboard/",
+
+    // DAY 3 - CONNECTIONS
+    3: "https://connections.swellgarfo.com/game/-P8Gqbk39n8TKYHJMfPP",
+
+    // DAY 4 - MINI CROSSWORD
+    4: "https://crosshare.org/crosswords/EZl6NWYB3VJ4znrlQLc3/lilys-advent-day-4",
+
+    // DAY 5 - WORDLE
+    5: "https://mywordle.strivemath.com/?word=hcmhc",
+
+    // DAY 6 - STRANDS
+    6: "https://customstrandsnyt.com/play/LilysAdventDay-Illhavethe/",
+
+    // DAY 7 - CONNECTIONS
+    7: "https://connections.swellgarfo.com/game/-P8cUrqLLBSgb2HgWRdh",
+
+    // DAY 8 - MINI CROSSWORD
+    8: "https://crosshare.org/crosswords/PYQzQQD2KsH5OBYbfI9z/lilys-advent-day-8",
+
+    // DAY 9 - WORDLE
+    9: "https://mywordle.strivemath.com/?word=fwdpj",
+
+    // DAY 10 - STRANDS
+    10: "https://customstrandsnyt.com/play/LilysAdventDay-Youfreetomorroweve/",
+
+    // DAY 11 - CONNECTIONS
+    11: "https://connections.swellgarfo.com/game/-P8cJLDcVTl9tt4Xq6b0",
+
+    // DAY 12 - MINI CROSSWORD
+    12: "https://crosshare.org/crosswords/fCLJLRAAcBo2gtyZmQY1/lilys-advent-day-12"
+
+};
 
 
 // ======================================
@@ -657,30 +701,28 @@ const descriptions = [
 // CREATE DAY INFORMATION
 // ======================================
 
-/*
-   Game rotation:
-
-   Day 1: Wordle
-   Day 2: Strands
-   Day 3: Connections
-   Day 4: Mini Crossword
-
-   Repeated three times.
-*/
-
 const days = Array.from(
     { length: 12 },
-    (_, i) => ({
-        number: i + 1,
-        game: gameTypes[i % 4],
-        description: descriptions[i],
-        color: greenDays.has(i + 1)
-            ? "green"
-            : "red",
+    (_, i) => {
 
-        // Replace this with the real puzzle URL.
-        url: PLACEHOLDER_LINK
-    })
+        const dayNumber = i + 1;
+
+        return {
+            number: dayNumber,
+
+            game: gameTypes[i % 4],
+
+            description: descriptions[i],
+
+            color: greenDays.has(dayNumber)
+                ? "green"
+                : "red",
+
+            // Use the corresponding puzzle link.
+            url: puzzleLinks[dayNumber]
+        };
+
+    }
 );
 
 
@@ -688,8 +730,8 @@ const days = Array.from(
 // UNLOCK DATE CALCULATIONS
 // ======================================
 
-// Day 1 unlocks December 13, 2026.
-// Day 12 unlocks December 24, 2026.
+// Day 1: December 13, 2026
+// Day 12: December 24, 2026
 
 function unlockDate(n) {
     return new Date(
@@ -806,13 +848,10 @@ function renderCalendar() {
         img.src = day.game.icon;
         img.alt = day.game.name + " icon";
 
-        // No image recolouring or transparency
-        // conversion is applied.
-
         iconWrap.appendChild(img);
 
 
-        // Game details.
+        // Game title and description.
 
         const details = document.createElement("div");
 
@@ -900,7 +939,7 @@ function updateFeatured() {
         document.getElementById("featured-button");
 
 
-    // Find the latest unlocked day.
+    // Find latest unlocked day.
 
     const latest = [...days]
         .reverse()
@@ -959,13 +998,11 @@ function updateFeatured() {
     img.src = latest.game.icon;
     img.alt = latest.game.name + " symbol";
 
-    // Preserve the original icon appearance.
-
     iconWrap.appendChild(img);
     art.appendChild(iconWrap);
 
 
-    // Update featured text.
+    // Featured game information.
 
     tag.textContent =
         `FEATURED PUZZLE · DECEMBER ${
@@ -980,7 +1017,8 @@ function updateFeatured() {
         `unlocked ${latest.game.name} puzzle!`;
 
 
-    // Update featured button.
+    // Featured button uses the same
+    // URL as the matching calendar door.
 
     button.textContent = "Play Featured Puzzle";
     button.href = latest.url;
@@ -1031,13 +1069,14 @@ function scheduleNextMidnight() {
 
 refresh();
 
-// Midnight updates run only in real-date mode.
+// Schedule midnight updates only
+// when using the actual dates.
 
 if (!PREVIEW_MODE) {
     scheduleNextMidnight();
 }
 
-// Refresh when returning to the browser tab.
+// Refresh when returning to the tab.
 
 document.addEventListener(
     "visibilitychange",
