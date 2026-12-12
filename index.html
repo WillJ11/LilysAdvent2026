@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Games | Advent Calendar</title>
+<title>Lily's Advent Daily Games</title>
 
 <style>
 * {
@@ -19,50 +19,41 @@ body {
     background: #fff;
 }
 
+/* HEADER */
+
 header {
     border-bottom: 1px solid #d5d5d5;
     padding: 15px 5%;
 }
 
 .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     max-width: 1250px;
     margin: auto;
+    display: flex;
+    align-items: center;
 }
 
 .logo {
-    font-family: Georgia, serif;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.brand-main {
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 29px;
     font-weight: bold;
     letter-spacing: -1.5px;
 }
 
-.logo span {
+.brand-sub {
     font-family: Arial, sans-serif;
+    font-size: 20px;
     font-weight: 400;
-    margin-left: 8px;
+    letter-spacing: -0.5px;
 }
 
-.header-links {
-    display: flex;
-    gap: 22px;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.header-links button {
-    background: #567b95;
-    color: white;
-    border: none;
-    padding: 10px 17px;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-}
+/* NAVIGATION */
 
 nav {
     border-bottom: 1px solid #ddd;
@@ -85,10 +76,16 @@ nav a {
     cursor: pointer;
 }
 
-main {
-    max-width: 1150px;
-    margin: 35px auto;
-    padding: 0 25px;
+/* GREEN FEATURED AREA */
+
+.hero-area {
+    background: #67b359;
+    padding: 35px 25px 30px;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: auto;
 }
 
 .page-heading {
@@ -98,7 +95,7 @@ main {
 
 .subtitle {
     font-family: Arial, sans-serif;
-    color: #666;
+    color: #243d20;
     font-size: 14px;
     margin-bottom: 30px;
 }
@@ -106,16 +103,17 @@ main {
 .section-heading {
     font-size: 23px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid #355b30;
     margin-bottom: 20px;
 }
+
+/* FEATURED PUZZLE */
 
 .featured {
     display: grid;
     grid-template-columns: 1.3fr 1fr;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 30px;
     gap: 30px;
+    padding-bottom: 5px;
 }
 
 .feature-image {
@@ -153,7 +151,7 @@ main {
     font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: bold;
-    color: #567b95;
+    color: #244d22;
     text-transform: uppercase;
     margin-bottom: 12px;
 }
@@ -164,7 +162,7 @@ main {
 }
 
 .feature-info p {
-    color: #555;
+    color: #243d20;
     line-height: 1.6;
     font-size: 15px;
     margin-bottom: 20px;
@@ -173,23 +171,44 @@ main {
 .play-button {
     width: fit-content;
     padding: 11px 25px;
-    background: #567b95;
-    border: none;
-    color: white;
+    background: #fff;
+    border: 1px solid #315b2c;
+    color: #315b2c;
     font-family: Arial, sans-serif;
     font-weight: bold;
     border-radius: 4px;
     cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
 }
 
 .play-button:hover {
-    background: #3d6079;
+    background: #eaf3e7;
+}
+
+.play-button.disabled {
+    opacity: 0.65;
+    cursor: default;
 }
 
 /* ADVENT CALENDAR */
 
+.calendar-area {
+    background: white;
+    padding: 35px 25px;
+}
+
+.calendar-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
 .games-section {
-    margin-top: 35px;
+    margin-top: 0;
+}
+
+.calendar-heading {
+    border-bottom: 1px solid #ccc;
 }
 
 .calendar-intro {
@@ -309,8 +328,9 @@ main {
     color: #567b95;
 }
 
+/* FOOTER */
+
 footer {
-    margin-top: 60px;
     border-top: 1px solid #ccc;
     padding: 30px 5%;
     text-align: center;
@@ -318,6 +338,8 @@ footer {
     color: #777;
     font-size: 12px;
 }
+
+/* RESPONSIVE DESIGN */
 
 @media(max-width: 750px) {
     .featured {
@@ -327,10 +349,6 @@ footer {
     .games-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
-    }
-
-    .header-links {
-        gap: 10px;
     }
 
     .nav-inner {
@@ -366,12 +384,16 @@ footer {
         font-size: 29px;
     }
 
-    .logo {
-        font-size: 23px;
+    .brand-main {
+        font-size: 22px;
     }
 
-    .header-links {
-        font-size: 10px;
+    .brand-sub {
+        font-size: 15px;
+    }
+
+    .logo {
+        gap: 7px;
     }
 }
 </style>
@@ -379,17 +401,18 @@ footer {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
     <div class="topbar">
-        <div class="logo">DAILY<span>Games</span></div>
-        <div class="header-links">
-            <span>Advent Edition</span>
-            <button onclick="alert('Welcome to Daily Games!')">
-                Welcome!
-            </button>
+        <div class="logo">
+            <span class="brand-main">Lily's ADVENT</span>
+            <span class="brand-sub">DAILY GAMES</span>
         </div>
     </div>
 </header>
+
+<!-- NAVIGATION -->
 
 <nav>
     <div class="nav-inner">
@@ -398,63 +421,96 @@ footer {
     </div>
 </nav>
 
-<main>
+<!-- GREEN FEATURED AREA -->
 
-    <h1 class="page-heading">Games</h1>
-    <p class="subtitle">
-        A new day. A new puzzle. Play something wonderful.
-    </p>
+<div class="hero-area">
 
-    <section id="featured">
-        <h2 class="section-heading">A Special Daily Puzzle</h2>
+    <div class="hero-inner">
 
-        <div class="featured">
+        <h1 class="page-heading">Games</h1>
 
-            <div class="feature-image">
-                <div class="crossword" id="crossword"></div>
-            </div>
-
-            <div class="feature-info">
-                <span class="tag">Advent Edition · 2026</span>
-                <h2>The Daily Crossword</h2>
-                <p>
-                    Celebrate the holiday season with 12 days
-                    of puzzles! A new challenge unlocks every
-                    day at midnight. Come back daily to discover
-                    what's waiting behind each door.
-                </p>
-                <button class="play-button"
-                    onclick="document.getElementById('calendar').scrollIntoView({behavior:'smooth'})">
-                    Explore Calendar
-                </button>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="games-section" id="calendar">
-
-        <h2 class="section-heading">The Advent Calendar</h2>
-
-        <p class="calendar-intro">
-            Twelve days. Twelve puzzles. A new door opens every
-            midnight. Select an unlocked day to play!
+        <p class="subtitle">
+            A new day. A new puzzle. Play something wonderful.
         </p>
 
-        <div class="games-grid" id="games-grid">
-            <!-- Calendar doors generated by JavaScript -->
-        </div>
+        <section id="featured">
 
-    </section>
+            <h2 class="section-heading">Today's Featured Game</h2>
 
-</main>
+            <div class="featured">
+
+                <div class="feature-image">
+                    <div class="crossword" id="crossword"></div>
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="tag" id="featured-tag">
+                        ADVENT EDITION · 2026
+                    </span>
+
+                    <h2 id="featured-title">
+                        The Daily Crossword
+                    </h2>
+
+                    <p id="featured-description">
+                        Celebrate the holiday season with 12 days
+                        of puzzles! A new challenge unlocks every
+                        day at midnight.
+                    </p>
+
+                    <a id="featured-button"
+                       class="play-button"
+                       href="#calendar">
+                        Explore Calendar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- WHITE ADVENT CALENDAR AREA -->
+
+<div class="calendar-area">
+
+    <div class="calendar-inner">
+
+        <section class="games-section" id="calendar">
+
+            <h2 class="section-heading calendar-heading">
+                The Advent Calendar
+            </h2>
+
+            <p class="calendar-intro">
+                Twelve days. Twelve puzzles. A new door opens
+                every midnight. Select an unlocked day to play!
+            </p>
+
+            <div class="games-grid" id="games-grid">
+                <!-- Calendar doors generated by JavaScript -->
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
 
 <footer>
-    <p>DAILY GAMES · ADVENT CALENDAR 2026</p>
+    <p>LILY'S ADVENT DAILY GAMES · 2026</p>
     <p style="margin-top:10px">
         Twelve days of puzzles and fun.
     </p>
 </footer>
+
 
 <script>
 
@@ -486,35 +542,85 @@ for (let i = 0; i < 49; i++) {
 // ADVENT CALENDAR SETTINGS
 // ======================================
 
-// First puzzle unlocks December 13, 2026
+// Day 1 unlocks December 13, 2026
 const START_DATE = new Date(2026, 11, 13);
 
-// Temporary placeholder link for all 12 puzzles
+// Temporary placeholder for all puzzle links
 const PLACEHOLDER_LINK =
     "https://en.wikipedia.org/wiki/Advent_calendar";
 
-// Calendar door information
+// Calendar day information
+
 const days = [
-    { number: 1, title: "Day One", description: "Your first daily puzzle." },
-    { number: 2, title: "Day Two", description: "A new challenge awaits." },
-    { number: 3, title: "Day Three", description: "Another puzzle to solve." },
-    { number: 4, title: "Day Four", description: "Keep your streak going." },
-    { number: 5, title: "Day Five", description: "A fresh daily challenge." },
-    { number: 6, title: "Day Six", description: "What will today's puzzle be?" },
-    { number: 7, title: "Day Seven", description: "Halfway through the calendar!" },
-    { number: 8, title: "Day Eight", description: "Time for another challenge." },
-    { number: 9, title: "Day Nine", description: "Put your skills to the test." },
-    { number: 10, title: "Day Ten", description: "The countdown continues." },
-    { number: 11, title: "Day Eleven", description: "Almost at the finish line." },
-    { number: 12, title: "Day Twelve", description: "The final advent puzzle!" }
+    {
+        number: 1,
+        title: "Day One",
+        description: "Your first daily puzzle."
+    },
+    {
+        number: 2,
+        title: "Day Two",
+        description: "A new challenge awaits."
+    },
+    {
+        number: 3,
+        title: "Day Three",
+        description: "Another puzzle to solve."
+    },
+    {
+        number: 4,
+        title: "Day Four",
+        description: "Keep your streak going."
+    },
+    {
+        number: 5,
+        title: "Day Five",
+        description: "A fresh daily challenge."
+    },
+    {
+        number: 6,
+        title: "Day Six",
+        description: "What will today's puzzle be?"
+    },
+    {
+        number: 7,
+        title: "Day Seven",
+        description: "Halfway through the calendar!"
+    },
+    {
+        number: 8,
+        title: "Day Eight",
+        description: "Time for another challenge."
+    },
+    {
+        number: 9,
+        title: "Day Nine",
+        description: "Put your skills to the test."
+    },
+    {
+        number: 10,
+        title: "Day Ten",
+        description: "The countdown continues."
+    },
+    {
+        number: 11,
+        title: "Day Eleven",
+        description: "Almost at the finish line."
+    },
+    {
+        number: 12,
+        title: "Day Twelve",
+        description: "The final advent puzzle!"
+    }
 ];
 
 
 // ======================================
-// CHECK WHICH DAYS ARE UNLOCKED
+// UNLOCK DATE CALCULATIONS
 // ======================================
 
 function getUnlockDate(dayNumber) {
+
     const date = new Date(START_DATE);
 
     date.setDate(date.getDate() + dayNumber - 1);
@@ -522,11 +628,112 @@ function getUnlockDate(dayNumber) {
     return date;
 }
 
+
 function isUnlocked(dayNumber) {
+
     const now = new Date();
+
+    return now >= getUnlockDate(dayNumber);
+}
+
+
+// ======================================
+// FIND MOST RECENTLY UNLOCKED DAY
+// ======================================
+
+function getCurrentDay() {
+
+    let currentDay = 0;
+
+    for (const day of days) {
+
+        if (isUnlocked(day.number)) {
+            currentDay = day.number;
+        }
+
+    }
+
+    // Before the first unlock, preview Day 1
+    if (currentDay === 0) {
+        return 1;
+    }
+
+    // After the final unlock, keep showing Day 12
+    return currentDay;
+}
+
+
+// ======================================
+// UPDATE FEATURED PUZZLE
+// ======================================
+
+function updateFeatured() {
+
+    const dayNumber = getCurrentDay();
+
+    const day = days[dayNumber - 1];
+
+    const unlocked = isUnlocked(dayNumber);
+
+    const tag = document.getElementById("featured-tag");
+    const title = document.getElementById("featured-title");
+    const description =
+        document.getElementById("featured-description");
+    const button = document.getElementById("featured-button");
+
     const unlockDate = getUnlockDate(dayNumber);
 
-    return now >= unlockDate;
+    const formattedDate = unlockDate.toLocaleDateString(
+        "en-CA",
+        {
+            month: "long",
+            day: "numeric"
+        }
+    );
+
+    if (unlocked) {
+
+        tag.textContent =
+            "TODAY'S UNLOCKED PUZZLE · " + formattedDate;
+
+        title.textContent = day.title;
+
+        description.textContent =
+            day.description +
+            " This is today's featured advent puzzle!";
+
+        button.textContent = "Play Today's Puzzle";
+
+        button.href = PLACEHOLDER_LINK;
+
+        button.target = "_blank";
+
+        button.rel = "noopener noreferrer";
+
+        button.classList.remove("disabled");
+
+    } else {
+
+        tag.textContent =
+            "COMING SOON · " + formattedDate;
+
+        title.textContent =
+            "Your Advent Adventure Awaits";
+
+        description.textContent =
+            "The first puzzle is almost here! Come back at midnight " +
+            "on December 13 to unlock Day 1 of the advent calendar.";
+
+        button.textContent = "Coming Soon";
+
+        button.href = "#calendar";
+
+        button.removeAttribute("target");
+
+        button.classList.add("disabled");
+
+    }
+
 }
 
 
@@ -536,7 +743,8 @@ function isUnlocked(dayNumber) {
 
 function renderCalendar() {
 
-    const container = document.getElementById("games-grid");
+    const container =
+        document.getElementById("games-grid");
 
     container.innerHTML = "";
 
@@ -552,16 +760,38 @@ function renderCalendar() {
             (unlocked ? "unlocked" : "locked");
 
         if (unlocked) {
+
             card.href = PLACEHOLDER_LINK;
+
             card.target = "_blank";
+
             card.rel = "noopener noreferrer";
-            card.setAttribute("aria-label",
-                "Open Day " + day.number);
+
+            card.setAttribute(
+                "aria-label",
+                "Open Day " + day.number
+            );
+
         } else {
+
             card.setAttribute("aria-disabled", "true");
-            card.setAttribute("aria-label",
-                "Day " + day.number + " is locked");
+
+            card.setAttribute(
+                "aria-label",
+                "Day " + day.number + " is locked"
+            );
+
         }
+
+        const unlockDate = getUnlockDate(day.number);
+
+        const dateLabel = unlockDate.toLocaleDateString(
+            "en-US",
+            {
+                month: "short",
+                day: "numeric"
+            }
+        );
 
         card.innerHTML = `
 
@@ -593,8 +823,7 @@ function renderCalendar() {
 
                 <div class="game-footer">
 
-                    <span>DEC ${getUnlockDate(day.number)
-                        .getDate()}</span>
+                    <span>${dateLabel}</span>
 
                     <span class="status">
                         ${unlocked ? "PLAY NOW →" : "LOCKED"}
@@ -603,11 +832,25 @@ function renderCalendar() {
                 </div>
 
             </div>
+
         `;
 
         container.appendChild(card);
 
     });
+
+}
+
+
+// ======================================
+// REFRESH WEBSITE
+// ======================================
+
+function refreshWebsite() {
+
+    renderCalendar();
+
+    updateFeatured();
 
 }
 
@@ -620,7 +863,6 @@ function scheduleNextMidnight() {
 
     const now = new Date();
 
-    // Calculate the next local midnight
     const nextMidnight = new Date(
         now.getFullYear(),
         now.getMonth(),
@@ -633,9 +875,8 @@ function scheduleNextMidnight() {
 
     setTimeout(() => {
 
-        renderCalendar();
+        refreshWebsite();
 
-        // Schedule the following midnight
         scheduleNextMidnight();
 
     }, millisecondsUntilMidnight + 100);
@@ -643,10 +884,10 @@ function scheduleNextMidnight() {
 }
 
 
-// Initial calendar display
-renderCalendar();
+// Initial website display
+refreshWebsite();
 
-// Automatically unlock new doors at midnight
+// Automatically refresh at midnight
 scheduleNextMidnight();
 
 </script>
