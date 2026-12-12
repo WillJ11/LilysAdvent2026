@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Games | Play Every Day</title>
+<title>Daily Games | Advent Calendar</title>
 
 <style>
 * {
@@ -186,84 +186,127 @@ main {
     background: #3d6079;
 }
 
+/* ADVENT CALENDAR */
+
 .games-section {
     margin-top: 35px;
 }
 
+.calendar-intro {
+    font-family: Arial, sans-serif;
+    color: #666;
+    font-size: 14px;
+    margin: -5px 0 22px;
+    line-height: 1.6;
+}
+
 .games-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
 .game-card {
+    position: relative;
+    min-width: 0;
     border: 1px solid #ddd;
     border-radius: 5px;
     overflow: hidden;
     transition: transform .2s, box-shadow .2s;
+    background: white;
+    text-decoration: none;
+    color: inherit;
+}
+
+.game-card.unlocked {
     cursor: pointer;
 }
 
-.game-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px #00000018;
+.game-card.unlocked:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 14px #00000020;
+}
+
+.game-card.locked {
+    background: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
 }
 
 .game-art {
-    height: 145px;
+    height: 155px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    font-size: 53px;
+    align-items: center;
+    position: relative;
+    background: #e8e8e8;
+    transition: background .2s;
 }
 
-.wordle { background: #e5efdf; }
-.connections { background: #e9e1f4; }
-.spelling { background: #f8edc8; }
-.tiles { background: #e1f0e7; }
-.letterbox { background: #f5e0df; }
-.sudoku { background: #f2e6d9; }
+.game-card.unlocked .game-art {
+    background: #e5efdf;
+}
+
+.game-card.locked .game-art {
+    background: #e8e8e8;
+}
+
+.day-number {
+    font-size: 49px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.day-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.lock-icon {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 19px;
+}
 
 .game-content {
-    padding: 17px;
+    padding: 15px;
 }
 
 .game-content h3 {
-    font-size: 20px;
-    margin-bottom: 8px;
+    font-size: 19px;
+    margin-bottom: 7px;
 }
 
 .game-content p {
     font-family: Arial, sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.5;
-    color: #666;
-    min-height: 40px;
+    color: #777;
+    min-height: 35px;
 }
 
 .game-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 15px;
+    margin-top: 12px;
     font-family: Arial, sans-serif;
     font-size: 11px;
     color: #777;
 }
 
-.game-footer button {
-    border: 1px solid #567b95;
-    background: white;
-    color: #567b95;
-    padding: 7px 15px;
-    border-radius: 3px;
-    cursor: pointer;
+.status {
     font-weight: bold;
+    color: #999;
 }
 
-.game-footer button:hover {
-    background: #567b95;
-    color: white;
+.unlocked .status {
+    color: #567b95;
 }
 
 footer {
@@ -283,6 +326,7 @@ footer {
 
     .games-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
     }
 
     .header-links {
@@ -298,7 +342,24 @@ footer {
 
 @media(max-width: 480px) {
     .games-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .game-art {
+        height: 125px;
+    }
+
+    .day-number {
+        font-size: 40px;
+    }
+
+    .game-content {
+        padding: 11px;
+    }
+
+    .game-content h3 {
+        font-size: 16px;
     }
 
     .page-heading {
@@ -322,9 +383,9 @@ footer {
     <div class="topbar">
         <div class="logo">DAILY<span>Games</span></div>
         <div class="header-links">
-            <span>Log In</span>
+            <span>Advent Edition</span>
             <button onclick="alert('Welcome to Daily Games!')">
-                Subscribe
+                Welcome!
             </button>
         </div>
     </div>
@@ -332,11 +393,8 @@ footer {
 
 <nav>
     <div class="nav-inner">
-        <a href="#featured">Today's Games</a>
-        <a href="#crosswords">Crosswords</a>
-        <a href="#word-games">Word Games</a>
-        <a href="#number-games">Number Games</a>
-        <a href="#all-games">All Games</a>
+        <a href="#featured">Featured</a>
+        <a href="#calendar">Advent Calendar</a>
     </div>
 </nav>
 
@@ -348,7 +406,7 @@ footer {
     </p>
 
     <section id="featured">
-        <h2 class="section-heading">Today's Featured Game</h2>
+        <h2 class="section-heading">A Special Daily Puzzle</h2>
 
         <div class="featured">
 
@@ -357,114 +415,53 @@ footer {
             </div>
 
             <div class="feature-info">
-                <span class="tag">Daily Puzzle · December 11</span>
+                <span class="tag">Advent Edition · 2026</span>
                 <h2>The Daily Crossword</h2>
                 <p>
-                    Challenge yourself with our daily crossword.
-                    Fill in the grid, solve clever clues, and
-                    test your vocabulary one word at a time.
+                    Celebrate the holiday season with 12 days
+                    of puzzles! A new challenge unlocks every
+                    day at midnight. Come back daily to discover
+                    what's waiting behind each door.
                 </p>
                 <button class="play-button"
-                    onclick="openGame('Daily Crossword')">
-                    Play Crossword
+                    onclick="document.getElementById('calendar').scrollIntoView({behavior:'smooth'})">
+                    Explore Calendar
                 </button>
             </div>
 
         </div>
     </section>
 
-    <section class="games-section" id="all-games">
-        <h2 class="section-heading">More Daily Games</h2>
+    <section class="games-section" id="calendar">
 
-        <div class="games-grid">
+        <h2 class="section-heading">The Advent Calendar</h2>
 
-            <div class="game-card" id="crosswords">
-                <div class="game-art wordle">🟩</div>
-                <div class="game-content">
-                    <h3>Word Guess</h3>
-                    <p>Guess the hidden five-letter word in six attempts.</p>
-                    <div class="game-footer">
-                        <span>WORD GAME</span>
-                        <button onclick="openGame('Word Guess')">Play</button>
-                    </div>
-                </div>
-            </div>
+        <p class="calendar-intro">
+            Twelve days. Twelve puzzles. A new door opens every
+            midnight. Select an unlocked day to play!
+        </p>
 
-            <div class="game-card" id="word-games">
-                <div class="game-art connections">🟪</div>
-                <div class="game-content">
-                    <h3>Connections</h3>
-                    <p>Find four groups of words that share something in common.</p>
-                    <div class="game-footer">
-                        <span>WORD GAME</span>
-                        <button onclick="openGame('Connections')">Play</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-art spelling">🐝</div>
-                <div class="game-content">
-                    <h3>Spelling Bee</h3>
-                    <p>Make as many words as possible using seven letters.</p>
-                    <div class="game-footer">
-                        <span>WORD GAME</span>
-                        <button onclick="openGame('Spelling Bee')">Play</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-art tiles">🔷</div>
-                <div class="game-content">
-                    <h3>Tiles</h3>
-                    <p>Match colourful patterns and keep your chain going.</p>
-                    <div class="game-footer">
-                        <span>VISUAL GAME</span>
-                        <button onclick="openGame('Tiles')">Play</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-art letterbox">🔠</div>
-                <div class="game-content">
-                    <h3>Letter Boxed</h3>
-                    <p>Connect letters around a square to create words.</p>
-                    <div class="game-footer">
-                        <span>WORD GAME</span>
-                        <button onclick="openGame('Letter Boxed')">Play</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card" id="number-games">
-                <div class="game-art sudoku">🔢</div>
-                <div class="game-content">
-                    <h3>Sudoku</h3>
-                    <p>Fill the grid with numbers without repeating them.</p>
-                    <div class="game-footer">
-                        <span>NUMBER GAME</span>
-                        <button onclick="openGame('Sudoku')">Play</button>
-                    </div>
-                </div>
-            </div>
-
+        <div class="games-grid" id="games-grid">
+            <!-- Calendar doors generated by JavaScript -->
         </div>
+
     </section>
 
 </main>
 
 <footer>
-    <p>DAILY GAMES · PLAY SOMETHING EVERY DAY</p>
+    <p>DAILY GAMES · ADVENT CALENDAR 2026</p>
     <p style="margin-top:10px">
-        About · Help · Privacy · Contact
+        Twelve days of puzzles and fun.
     </p>
 </footer>
 
 <script>
 
-// Generate decorative crossword artwork
+// ======================================
+// CROSSWORD DECORATION
+// ======================================
+
 const grid = document.getElementById("crossword");
 
 const blackSquares = [
@@ -484,11 +481,173 @@ for (let i = 0; i < 49; i++) {
     grid.appendChild(square);
 }
 
-// Game button interaction
-function openGame(name) {
-    alert("You selected: " + name +
-          "\n\nYour puzzle will be available here!");
+
+// ======================================
+// ADVENT CALENDAR SETTINGS
+// ======================================
+
+// First puzzle unlocks December 13, 2026
+const START_DATE = new Date(2026, 11, 13);
+
+// Temporary placeholder link for all 12 puzzles
+const PLACEHOLDER_LINK =
+    "https://en.wikipedia.org/wiki/Advent_calendar";
+
+// Calendar door information
+const days = [
+    { number: 1, title: "Day One", description: "Your first daily puzzle." },
+    { number: 2, title: "Day Two", description: "A new challenge awaits." },
+    { number: 3, title: "Day Three", description: "Another puzzle to solve." },
+    { number: 4, title: "Day Four", description: "Keep your streak going." },
+    { number: 5, title: "Day Five", description: "A fresh daily challenge." },
+    { number: 6, title: "Day Six", description: "What will today's puzzle be?" },
+    { number: 7, title: "Day Seven", description: "Halfway through the calendar!" },
+    { number: 8, title: "Day Eight", description: "Time for another challenge." },
+    { number: 9, title: "Day Nine", description: "Put your skills to the test." },
+    { number: 10, title: "Day Ten", description: "The countdown continues." },
+    { number: 11, title: "Day Eleven", description: "Almost at the finish line." },
+    { number: 12, title: "Day Twelve", description: "The final advent puzzle!" }
+];
+
+
+// ======================================
+// CHECK WHICH DAYS ARE UNLOCKED
+// ======================================
+
+function getUnlockDate(dayNumber) {
+    const date = new Date(START_DATE);
+
+    date.setDate(date.getDate() + dayNumber - 1);
+
+    return date;
 }
+
+function isUnlocked(dayNumber) {
+    const now = new Date();
+    const unlockDate = getUnlockDate(dayNumber);
+
+    return now >= unlockDate;
+}
+
+
+// ======================================
+// CREATE CALENDAR
+// ======================================
+
+function renderCalendar() {
+
+    const container = document.getElementById("games-grid");
+
+    container.innerHTML = "";
+
+    days.forEach(day => {
+
+        const unlocked = isUnlocked(day.number);
+
+        const card = unlocked
+            ? document.createElement("a")
+            : document.createElement("div");
+
+        card.className = "game-card " +
+            (unlocked ? "unlocked" : "locked");
+
+        if (unlocked) {
+            card.href = PLACEHOLDER_LINK;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+            card.setAttribute("aria-label",
+                "Open Day " + day.number);
+        } else {
+            card.setAttribute("aria-disabled", "true");
+            card.setAttribute("aria-label",
+                "Day " + day.number + " is locked");
+        }
+
+        card.innerHTML = `
+
+            <div class="game-art">
+
+                <span class="lock-icon">
+                    ${unlocked ? "★" : "🔒"}
+                </span>
+
+                <span class="day-number">
+                    ${day.number}
+                </span>
+
+                <span class="day-label">
+                    ${unlocked ? "UNLOCKED" : "COMING SOON"}
+                </span>
+
+            </div>
+
+            <div class="game-content">
+
+                <h3>${day.title}</h3>
+
+                <p>
+                    ${unlocked
+                        ? day.description
+                        : "This puzzle hasn't been unlocked yet."}
+                </p>
+
+                <div class="game-footer">
+
+                    <span>DEC ${getUnlockDate(day.number)
+                        .getDate()}</span>
+
+                    <span class="status">
+                        ${unlocked ? "PLAY NOW →" : "LOCKED"}
+                    </span>
+
+                </div>
+
+            </div>
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// ======================================
+// AUTOMATIC MIDNIGHT REFRESH
+// ======================================
+
+function scheduleNextMidnight() {
+
+    const now = new Date();
+
+    // Calculate the next local midnight
+    const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 0, 0
+    );
+
+    const millisecondsUntilMidnight =
+        nextMidnight.getTime() - now.getTime();
+
+    setTimeout(() => {
+
+        renderCalendar();
+
+        // Schedule the following midnight
+        scheduleNextMidnight();
+
+    }, millisecondsUntilMidnight + 100);
+
+}
+
+
+// Initial calendar display
+renderCalendar();
+
+// Automatically unlock new doors at midnight
+scheduleNextMidnight();
 
 </script>
 
