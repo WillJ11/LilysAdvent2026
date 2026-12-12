@@ -7,6 +7,10 @@
 
 <title>LILY'S Advent Daily Games</title>
 
+<!-- CUSTOM HEART FAVICON -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
 <style>
 
 /* =====================================
@@ -207,7 +211,7 @@ nav a {
 }
 
 /* =====================================
-   RED AND GREEN DOORS - TOP HALF
+   DOOR TOP HALVES
 ===================================== */
 
 .game-art {
@@ -257,7 +261,7 @@ nav a {
 }
 
 /* =====================================
-   GAME INFORMATION - BOTTOM HALF
+   DOOR BOTTOM HALVES
 ===================================== */
 
 .game-content {
@@ -268,22 +272,18 @@ nav a {
     min-height: 140px;
 }
 
-/* Unlocked green doors */
 .game-card.green.unlocked .game-content {
     background: #509447;
 }
 
-/* Unlocked red doors */
 .game-card.red.unlocked .game-content {
     background: #b94a47;
 }
 
-/* Locked green doors */
 .game-card.green.locked .game-content {
     background: #91b98a;
 }
 
-/* Locked red doors */
 .game-card.red.locked .game-content {
     background: #d39a98;
 }
@@ -330,11 +330,6 @@ nav a {
 /* =====================================
    ORIGINAL GAME ICONS
 ===================================== */
-
-/*
-   Preserve original game artwork,
-   including white icon backgrounds.
-*/
 
 .game-icon-wrap {
     width: 45px;
@@ -578,7 +573,7 @@ footer p {
 // ======================================
 
 // true = Preview a specific day.
-// false = Use the actual calendar dates.
+// false = Use actual calendar dates.
 
 const PREVIEW_MODE = true;
 
@@ -586,7 +581,7 @@ const PREVIEW_MODE = true;
 // 7 = Preview December 19
 // 12 = All doors unlocked
 
-const PREVIEW_DAY = 9;
+const PREVIEW_DAY = 7;
 
 
 // ======================================
@@ -616,16 +611,6 @@ const gameTypes = [
 // ======================================
 // ALL 12 PUZZLE LINKS
 // ======================================
-
-/*
-   All URLs are assigned to their
-   corresponding advent calendar days.
-
-   Days 1, 5, 9: Wordle
-   Days 2, 6, 10: Strands
-   Days 3, 7, 11: Connections
-   Days 4, 8, 12: Mini Crossword
-*/
 
 const puzzleLinks = {
 
@@ -718,7 +703,6 @@ const days = Array.from(
                 ? "green"
                 : "red",
 
-            // Use the corresponding puzzle link.
             url: puzzleLinks[dayNumber]
         };
 
