@@ -166,6 +166,44 @@ nav a {
     background: #eaf3e7;
 }
 
+.play-button[hidden] {
+    display: none;
+}
+
+/* =====================================
+   CHRISTMAS FEATURED SECTION
+===================================== */
+
+/* Give the Christmas message more room. */
+
+.featured.christmas-featured {
+    grid-template-columns: 1fr 1.5fr;
+}
+
+.christmas-featured .feature-info p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #173e19;
+    margin-bottom: 0;
+}
+
+/* Large original heart icon. */
+
+.featured-christmas-icon-wrap {
+    width: 245px;
+    height: 245px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.featured-christmas-icon-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 /* =====================================
    ADVENT CALENDAR
 ===================================== */
@@ -360,7 +398,7 @@ nav a {
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow:hidden;
     border-radius: 12px;
     background: white;
 }
@@ -370,6 +408,80 @@ nav a {
     height: 100%;
     object-fit: contain;
     mix-blend-mode: normal;
+}
+
+/* =====================================
+   DAY 13 - CHRISTMAS DOOR
+===================================== */
+
+/*
+   Span the middle two columns,
+   aligning with Days 10 and 11.
+*/
+
+.christmas-card {
+    grid-column: 2 / span 2;
+    cursor: default;
+}
+
+/* Disable clickable hover effects. */
+
+.christmas-card.unlocked:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Match the height of regular doors. */
+
+.christmas-card .game-content {
+    padding: 15px 22px;
+    gap: 20px;
+    align-items: center;
+    min-height: 140px;
+}
+
+/* Original pink heart favicon. */
+
+.christmas-icon-wrap {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.christmas-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Short Christmas greeting. */
+
+.christmas-card .game-details {
+    justify-content: center;
+}
+
+.christmas-card .game-details h3 {
+    font-size: 23px;
+    margin-bottom: 7px;
+    color: #ffffff;
+}
+
+.christmas-card .game-details p {
+    font: 13px/1.5 Arial, sans-serif;
+    color: #ffffff;
+}
+
+.christmas-card .game-footer {
+    color: #ffffff;
+}
+
+.christmas-card.locked .game-details h3,
+.christmas-card.locked .game-details p,
+.christmas-card.locked .game-footer {
+    color: #252525;
 }
 
 /* =====================================
@@ -394,13 +506,20 @@ footer p {
 
 @media(max-width: 750px) {
 
-    .featured {
+    .featured,
+    .featured.christmas-featured {
         grid-template-columns: 1fr;
     }
 
     .games-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
+    }
+
+    /* Day 13 spans both mobile columns. */
+
+    .christmas-card {
+        grid-column: 1 / -1;
     }
 
 }
@@ -450,6 +569,37 @@ footer p {
         font-size: 15px;
     }
 
+    /* Christmas card mobile styling. */
+
+    .christmas-card .game-content {
+        padding: 10px 16px;
+        gap: 14px;
+    }
+
+    .christmas-icon-wrap {
+        width: 60px;
+        height: 60px;
+    }
+
+    .christmas-card .game-details h3 {
+        font-size: 20px;
+    }
+
+    .christmas-card .game-details p {
+        font-size: 13px;
+    }
+
+    /* Christmas featured message on mobile. */
+
+    .christmas-featured .feature-info h2 {
+        font-size: 27px;
+    }
+
+    .christmas-featured .feature-info p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
 }
 
 </style>
@@ -497,7 +647,7 @@ footer p {
                 Today's Featured Game
             </h2>
 
-            <div class="featured">
+            <div class="featured" id="featured-layout">
 
                 <div class="feature-image" id="featured-art">
                     <span class="featured-question">?</span>
@@ -573,12 +723,12 @@ footer p {
 // ======================================
 
 // false = Use the real calendar dates.
-// The website is ready to publish!
 
 const PREVIEW_MODE = false;
 
-// This setting only matters if
-// PREVIEW_MODE is changed to true.
+// 7 = Preview December 19
+// 12 = All puzzles unlocked
+// 13 = Christmas Day
 
 const PREVIEW_DAY = 7;
 
@@ -682,6 +832,16 @@ const descriptions = [
 
 
 // ======================================
+// DAY 13 - CHRISTMAS MESSAGE
+// ======================================
+
+const christmasTitle = "Merry Christmas Lily!";
+
+const christmasMessage =
+    "I know you never celebrated Christmas as a kid but seeing how happy it makes you now is genuinely the cutest thing ever and honestly makes it more special for me. I always love getting to celebrate holidays like this with you, not for the sake of tradition, but because I just love getting to do fun shit with you. I’m sorry I don’t get to be there today but I cannot wait to properly celebrate when we’re back! I love you so so much lil.";
+
+
+// ======================================
 // CREATE DAY INFORMATION
 // ======================================
 
@@ -715,6 +875,7 @@ const days = Array.from(
 
 // Day 1: December 13, 2026
 // Day 12: December 24, 2026
+// Day 13: December 25, 2026
 
 function unlockDate(n) {
     return new Date(
@@ -897,6 +1058,145 @@ function renderCalendar() {
 
     }
 
+    // Add the special Christmas door
+    // after all 12 puzzle doors.
+
+    renderChristmasCard(container);
+
+}
+
+
+// ======================================
+// CREATE DAY 13 - CHRISTMAS DOOR
+// ======================================
+
+function renderChristmasCard(container) {
+
+    const unlocked = isUnlocked(13);
+
+    // Always a div, never a clickable link.
+
+    const card = document.createElement("div");
+
+    card.className =
+        `game-card christmas-card red ${
+            unlocked ? "unlocked" : "locked"
+        }`;
+
+    card.setAttribute(
+        "aria-label",
+        unlocked
+            ? "Day 13: Merry Christmas Lily"
+            : "Day 13: Christmas surprise, locked"
+    );
+
+
+    // ==================================
+    // TOP HALF - DAY 13
+    // ==================================
+
+    const art = document.createElement("div");
+
+    art.className = "game-art";
+
+    art.innerHTML = `
+        <span class="lock-icon">
+            ${unlocked ? "★" : "🔒"}
+        </span>
+
+        <span class="day-number">
+            13
+        </span>
+
+        <span class="day-label">
+            ${unlocked ? "MERRY CHRISTMAS" : "COMING SOON"}
+        </span>
+    `;
+
+
+    // ==================================
+    // BOTTOM HALF - SHORT GREETING
+    // ==================================
+
+    const content = document.createElement("div");
+
+    content.className = "game-content";
+
+
+    // Reuse the existing heart favicon.
+
+    const iconWrap = document.createElement("div");
+
+    iconWrap.className = "christmas-icon-wrap";
+
+    const img = document.createElement("img");
+
+    img.className = "christmas-icon";
+    img.src = "favicon.png";
+    img.alt = "Heart with a yellow bow";
+
+    iconWrap.appendChild(img);
+
+
+    // Short greeting only.
+    // The full message appears in the
+    // featured section instead.
+
+    const details = document.createElement("div");
+
+    details.className = "game-details";
+
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = unlocked
+        ? christmasTitle
+        : "Day 13 · Christmas Surprise";
+
+    details.appendChild(heading);
+
+
+    // Only show a description while locked.
+
+    if (!unlocked) {
+
+        const message = document.createElement("p");
+
+        message.textContent =
+            "One last little surprise awaits you on Christmas Day.";
+
+        details.appendChild(message);
+
+    }
+
+
+    // Date only. No play button or link.
+
+    const footer = document.createElement("div");
+
+    footer.className = "game-footer";
+
+    const date = document.createElement("span");
+
+    date.textContent = "DEC 25";
+
+    footer.appendChild(date);
+
+    details.appendChild(footer);
+
+
+    content.append(
+        iconWrap,
+        details
+    );
+
+    card.append(
+        art,
+        content
+    );
+
+    container.appendChild(card);
+
 }
 
 
@@ -905,6 +1205,9 @@ function renderCalendar() {
 // ======================================
 
 function updateFeatured() {
+
+    const layout =
+        document.getElementById("featured-layout");
 
     const art =
         document.getElementById("featured-art");
@@ -922,14 +1225,80 @@ function updateFeatured() {
         document.getElementById("featured-button");
 
 
-    // Find latest unlocked day.
+    // Clear previous featured artwork
+    // and reset the normal layout.
+
+    art.replaceChildren();
+
+    layout.classList.remove("christmas-featured");
+
+    button.hidden = false;
+
+
+    // ==================================
+    // DAY 13 - CHRISTMAS FEATURE
+    // ==================================
+
+    /*
+       On December 25, the featured game
+       is replaced with the Christmas
+       greeting and personal message.
+    */
+
+    if (isUnlocked(13)) {
+
+        layout.classList.add("christmas-featured");
+
+
+        // Large pink heart icon.
+
+        const iconWrap = document.createElement("div");
+
+        iconWrap.className =
+            "featured-christmas-icon-wrap";
+
+
+        const img = document.createElement("img");
+
+        img.src = "favicon.png";
+        img.alt = "Heart with a yellow bow";
+
+        iconWrap.appendChild(img);
+        art.appendChild(iconWrap);
+
+
+        // Christmas featured text.
+
+        tag.textContent =
+            "CHRISTMAS DAY · DECEMBER 25";
+
+        title.textContent =
+            `Day 13 · ${christmasTitle}`;
+
+        description.textContent =
+            christmasMessage;
+
+
+        // No associated game or play button.
+
+        button.hidden = true;
+
+        button.removeAttribute("href");
+        button.removeAttribute("target");
+        button.removeAttribute("rel");
+
+        return;
+
+    }
+
+
+    // ==================================
+    // FIND LATEST UNLOCKED PUZZLE
+    // ==================================
 
     const latest = [...days]
         .reverse()
         .find(day => isUnlocked(day.number));
-
-
-    art.replaceChildren();
 
 
     // ==================================
@@ -968,7 +1337,8 @@ function updateFeatured() {
 
 
     // ==================================
-    // AFTER FIRST DAY UNLOCKS
+    // REGULAR FEATURED GAME
+    // DAYS 1 THROUGH 12
     // ==================================
 
     const iconWrap = document.createElement("div");
@@ -1000,8 +1370,7 @@ function updateFeatured() {
         `unlocked ${latest.game.name} puzzle!`;
 
 
-    // Featured button uses the same
-    // URL as the matching calendar door.
+    // Featured puzzle link.
 
     button.textContent = "Play Featured Puzzle";
     button.href = latest.url;
@@ -1052,8 +1421,7 @@ function scheduleNextMidnight() {
 
 refresh();
 
-// Automatic midnight updates are enabled
-// because PREVIEW_MODE is false.
+// Automatic midnight updates are enabled.
 
 if (!PREVIEW_MODE) {
     scheduleNextMidnight();
